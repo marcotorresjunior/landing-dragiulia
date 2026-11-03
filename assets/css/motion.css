@@ -1,0 +1,455 @@
+/* ==========================================================================
+   Movimento
+   Assinatura: "ritmo de repouso" (60 bpm). A página começa calma, cada seção
+   se move de um jeito próprio e o pico fica no fechamento.
+
+   Regras:
+   - Só anima transform/translate/scale, opacity, filter e clip-path.
+   - Os estados escondidos só existem com a classe .has-motion no <html>
+     (adicionada pelo JS). Sem JS, tudo aparece normalmente.
+   - prefers-reduced-motion: apenas esmaecimentos, sem deslocamento, desfoque
+     ou pulsação.
+   ========================================================================== */
+
+/* ---------- Pressionar (todos os controles) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:not(:disabled):active,
+  .segmented__option:active,
+  .option-card:active,
+  .chip:active .chip__input:not(:disabled) + .chip__label {
+    scale: 0.96;
+  }
+
+  @media (hover: hover) {
+    .service-card:hover {
+      translate: 0 -4px;
+    }
+
+    .service-card:hover .service-card__arrow {
+      translate: 4px 0;
+    }
+  }
+}
+
+/* ---------- Entrada dos blocos (data-reveal) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion [data-reveal] {
+    opacity: 0;
+    translate: 0 10px;
+    filter: blur(3px);
+    transition:
+      opacity var(--duration-reveal) var(--ease-soft),
+      translate 900ms var(--ease-soft),
+      filter var(--duration-reveal) var(--ease-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* Dúvidas: silêncio antes do pico, só esmaecimento */
+  .has-motion .section--quiet [data-reveal] {
+    translate: none;
+    filter: none;
+    transition: opacity 900ms var(--ease-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-motion [data-reveal] {
+    opacity: 0;
+    transition: opacity 600ms ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+.has-motion [data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+
+/* ---------- Grupos com cascata própria (data-reveal-group) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Atendimentos: cards chegam da lateral, um por vez */
+  .has-motion .service-grid:not(.is-settled) > *,
+  .has-motion .gallery:not(.is-settled) > * {
+    opacity: 0;
+    translate: -16px 0;
+    transition:
+      opacity var(--duration-reveal) var(--ease-soft),
+      translate 900ms var(--ease-soft);
+    transition-delay: calc(var(--n, 0) * 140ms);
+  }
+
+  .has-motion .gallery:not(.is-settled) > * {
+    translate: 0 16px;
+  }
+
+  /* Avaliações: a faixa desliza da direita (lateral = opções) */
+  .has-motion .reviews {
+    opacity: 0;
+    translate: 40px 0;
+    transition:
+      opacity 900ms var(--ease-soft),
+      translate 1100ms var(--ease-soft);
+  }
+
+  /* Formulário: card, depois cada pergunta, depois cada opção */
+  .has-motion .booking {
+    opacity: 0;
+    translate: 0 16px;
+    transition:
+      opacity 900ms var(--ease-soft),
+      translate 1000ms var(--ease-soft);
+  }
+
+  .has-motion .booking .booking__item {
+    opacity: 0;
+    translate: 0 10px;
+    filter: blur(2px);
+    transition:
+      opacity var(--duration-reveal) var(--ease-soft),
+      translate 900ms var(--ease-soft),
+      filter var(--duration-reveal) var(--ease-soft);
+    transition-delay: var(--d, 0ms);
+  }
+
+  .has-motion .booking:not(.is-settled) .booking__options > * {
+    opacity: 0;
+    translate: 0 6px;
+    transition:
+      opacity 600ms var(--ease-soft),
+      translate 700ms var(--ease-soft);
+    transition-delay: calc(var(--d, 0ms) + 160ms + var(--n, 0) * 45ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-motion .service-grid:not(.is-settled) > *,
+  .has-motion .gallery:not(.is-settled) > *,
+  .has-motion .reviews,
+  .has-motion .booking,
+  .has-motion .booking .booking__item {
+    opacity: 0;
+    transition: opacity 600ms ease-out;
+  }
+}
+
+.has-motion .is-in.service-grid > *,
+.has-motion .is-in.gallery > *,
+.has-motion .reviews.is-in,
+.has-motion .booking.is-in,
+.has-motion .booking.is-in .booking__item,
+.has-motion .booking.is-in .booking__options > * {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+
+/* Ordem de entrada das perguntas (segue a leitura em duas colunas) */
+.booking__item--d1 {
+  --d: 120ms;
+}
+.booking__item--d2 {
+  --d: 200ms;
+}
+.booking__item--d3 {
+  --d: 320ms;
+}
+.booking__item--d4 {
+  --d: 400ms;
+}
+.booking__item--d5 {
+  --d: 560ms;
+}
+
+/* ---------- Hero: profundidade em camadas (rolagem) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__plane {
+    translate: 0 calc(var(--hero-progress, 0) * 90px);
+  }
+
+  .hero__portrait {
+    translate: 0 calc(var(--hero-progress, 0) * 40px);
+  }
+
+  .hero__card {
+    translate: 0 calc(var(--hero-progress, 0) * -70px);
+  }
+
+  .hero__text {
+    translate: 0 calc(var(--hero-progress, 0) * 30px);
+  }
+}
+
+/* ---------- Sobre: a frase se revela como uma cortina ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion [data-wipe] {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1200ms var(--ease-soft) 400ms;
+  }
+
+  .has-motion .is-in [data-wipe] {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- Como funciona: troca de painel e linha dos passos ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .format-panel.is-entering {
+    animation: panel-in 250ms ease-out both;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    filter: blur(4px);
+  }
+}
+
+.has-motion .step:not(.is-lit) .step__dot {
+  background: var(--color-bg);
+  color: var(--color-primary);
+}
+
+/* ---------- Consultório: o mapa assenta ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion [data-settle] {
+    scale: 1.05;
+    transition: scale 1600ms var(--ease-soft);
+  }
+
+  .has-motion .is-in [data-settle] {
+    scale: 1;
+  }
+}
+
+/* ---------- Dúvidas: resposta entra suave ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .faq__item[open] .faq__answer {
+    animation: answer-in 250ms var(--ease-standard) both;
+  }
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+/* ---------- Fechamento: o pico ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .closing {
+    min-height: 180vh;
+  }
+
+  .closing__stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  /* Frase visível em cinza claro e desfocada; fica nítida a cada batida */
+  .has-motion .closing__word {
+    display: inline-block;
+    color: var(--color-ink-pending);
+    filter: blur(var(--quote-blur, 6px));
+    transition:
+      color 900ms var(--ease-soft),
+      filter 700ms var(--ease-soft);
+  }
+
+  .has-motion .closing__after {
+    opacity: 0;
+    translate: 0 12px;
+    filter: blur(3px);
+    transition:
+      opacity 900ms var(--ease-soft),
+      translate 1000ms var(--ease-soft),
+      filter 900ms var(--ease-soft);
+  }
+
+  /* Assinatura: escrita da esquerda para a direita */
+  .has-motion .closing__after--write {
+    opacity: 1;
+    translate: none;
+    filter: none;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1400ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .has-motion .is-resolved .closing__after--write {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Linha: abre do centro */
+  .has-motion .closing__after--grow {
+    opacity: 1;
+    translate: none;
+    filter: none;
+    scale: 0 1;
+    transition: scale 1000ms var(--ease-soft);
+  }
+
+  .has-motion .is-resolved .closing__after--grow {
+    scale: 1 1;
+  }
+
+  /* Botão: cresce até o tamanho final e fica */
+  .has-motion .closing__after--pop {
+    translate: none;
+    filter: none;
+    scale: 0.94;
+    transition:
+      opacity 900ms var(--ease-soft),
+      scale 1000ms var(--ease-soft);
+  }
+
+  .has-motion .is-resolved .closing__after--pop {
+    scale: 1;
+  }
+
+  /* Batida: retrato e anel em "tum-tum" */
+  .closing__heart.is-beating .closing__portrait {
+    animation: lubdub-scale var(--beat) ease-out var(--beats, 1);
+  }
+
+  .closing__heart.is-beating::after {
+    animation: lubdub-ring var(--beat) ease-out var(--beats, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-motion .closing__word {
+    color: var(--color-ink-pending);
+    transition: color 600ms ease-out;
+  }
+
+  .has-motion .closing__after {
+    opacity: 0;
+    transition: opacity 600ms ease-out;
+  }
+}
+
+.has-motion .closing__word.is-on {
+  color: var(--color-ink);
+  filter: blur(0);
+}
+
+.has-motion .is-resolved .closing__after {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+  transition-delay: var(--t, 0s);
+}
+
+/* Sequência depois da frase */
+.closing__after--step1 {
+  --t: 0s;
+}
+.closing__after--step2 {
+  --t: 0.35s;
+}
+.closing__after--step3 {
+  --t: 0.8s;
+}
+.closing__after--step4 {
+  --t: 1.15s;
+}
+.closing__after--step5 {
+  --t: 1.7s;
+}
+.closing__after--step6 {
+  --t: 2s;
+}
+.closing__after--step7 {
+  --t: 2.35s;
+}
+
+@keyframes lubdub-scale {
+  0% {
+    scale: 1;
+  }
+  8% {
+    scale: 1.03;
+  }
+  16% {
+    scale: 1;
+  }
+  24% {
+    scale: 1.018;
+  }
+  34%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes lubdub-ring {
+  0% {
+    opacity: 0.45;
+    scale: 1;
+  }
+  16% {
+    opacity: 0;
+    scale: 1.14;
+  }
+  20% {
+    opacity: 0.3;
+    scale: 1;
+  }
+  40% {
+    opacity: 0;
+    scale: 1.1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* ---------- Botão flutuante: aparece após o hero e bate a 60 bpm ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .fab {
+    translate: 0 12px;
+    transition:
+      opacity 300ms ease-out,
+      translate 300ms ease-out,
+      visibility 0s linear 300ms;
+  }
+
+  .fab.is-visible {
+    translate: 0 0;
+    transition-delay: 0s;
+  }
+
+  .fab.is-visible::after {
+    animation: lubdub-ring var(--beat) ease-out infinite;
+  }
+
+  .fab.is-visible .fab__icon {
+    animation: lubdub-scale var(--beat) ease-out infinite;
+  }
+
+  .fab:hover::after,
+  .fab:focus-visible::after,
+  .fab:hover .fab__icon,
+  .fab:focus-visible .fab__icon {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab {
+    transition:
+      opacity 300ms ease-out,
+      visibility 0s linear 300ms;
+  }
+
+  .fab.is-visible {
+    transition-delay: 0s;
+  }
+}

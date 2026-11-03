@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Design tokens
+   Única fonte de cores, tipografia, espaçamento e movimento.
+   Para aplicar a identidade visual da Dra. Giulia, altere apenas este arquivo.
+   ========================================================================== */
+
+:root {
+  /* Cores: superfícies */
+  --color-bg: #ffffff;
+  --color-surface: #f5f5f5;
+  --color-surface-strong: #ececec;
+  --color-dark: #2b2b2b;
+  --color-darker: #1f1f1f;
+  --color-dark-line: #3a3a3a;
+
+  /* Cores: texto */
+  --color-ink: #1f1f1f;
+  --color-ink-soft: #444444;
+  --color-ink-muted: #5a5a5a;
+  --color-ink-on-dark: #ffffff;
+  --color-ink-on-dark-soft: #d6d6d6;
+  --color-ink-on-darker: #cfcfcf;
+  --color-ink-on-darker-muted: #a8a8a8;
+  --color-ink-pending: #c4c4c4;
+
+  /* Cores: linhas e controles */
+  --color-line: #dcdcdc;
+  --color-line-control: #8a8a8a; /* 3.45:1 sobre branco (WCAG 1.4.11) */
+  --color-primary: #2b2b2b;
+  --color-primary-hover: #000000;
+  --color-on-primary: #ffffff;
+  --color-error: #b3261e;
+
+  /* Placeholders do wireframe (remover quando entrarem as fotos reais) */
+  --color-placeholder: #e6e6e6;
+  --color-placeholder-line: #a6a6a6;
+
+  /* Tipografia */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --text-h3: 1.1875rem;
+  --text-h2: clamp(1.75rem, 2.5vw + 1.125rem, 2.25rem);
+  --text-h2-lg: clamp(1.875rem, 3vw + 1.125rem, 2.5rem);
+  --text-h1: clamp(2rem, 4.5vw + 0.875rem, 3rem);
+
+  /* Espaçamento */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-section: 5.5rem;
+
+  /* Layout */
+  --container: 1120px;
+  --gutter: 1.5rem;
+  --header-offset: 120px;
+
+  /* Formas */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 10px 24px rgb(0 0 0 / 0.08);
+  --shadow-float: 0 12px 30px rgb(0 0 0 / 0.12);
+  --shadow-form: 0 20px 50px rgb(0 0 0 / 0.25);
+
+  /* Movimento: assinatura "ritmo de repouso" (60 bpm) */
+  --beat: 1000ms;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-reveal: 800ms;
+}
