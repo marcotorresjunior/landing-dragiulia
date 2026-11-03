@@ -1,0 +1,19 @@
+# Dependências e caches
+node_modules/
+.npm/
+.cache/
+
+# Vercel
+.vercel/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+
+# Logs e variáveis locais
+*.log
+.env
+.env.*

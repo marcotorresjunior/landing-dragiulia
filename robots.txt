@@ -1,0 +1,5 @@
+# Pré-lançamento: bloqueia indexação. Na publicação final, troque por:
+# User-agent: *
+# Allow: /
+User-agent: *
+Disallow: /
