@@ -31,6 +31,40 @@
   };
 
   /**
+   * Divide o texto de um elemento em <span> por palavra, preservando elementos
+   * filhos (ex.: fotos no meio da frase). O texto original continua no HTML
+   * para quem não roda JS. Devolve as palavras e os elementos, na ordem.
+   * @param {Element} element
+   * @param {string} className classe de cada palavra
+   * @returns {Element[]}
+   */
+  const splitWords = (element, className) => {
+    const tokens = [];
+    Array.from(element.childNodes).forEach((node) => {
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        tokens.push(node);
+        return;
+      }
+      if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return;
+      const fragment = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          fragment.append(' ');
+          return;
+        }
+        const span = document.createElement('span');
+        span.className = className;
+        span.textContent = part;
+        fragment.append(span);
+        tokens.push(span);
+      });
+      node.replaceWith(fragment);
+    });
+    return tokens;
+  };
+
+  /**
    * Formata uma lista em português: ["Terça", "Quinta"] -> "Terça e Quinta".
    * @param {string[]} items
    */
@@ -50,6 +84,7 @@
     prefersReducedMotion,
     supportsIntersectionObserver,
     rafThrottle,
+    splitWords,
     formatList,
   };
 })();

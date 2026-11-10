@@ -2,79 +2,52 @@
 (function () {
   'use strict';
 
-  const { BEAT_MS } = window.DraGiulia.config;
-  const { $, $$, prefersReducedMotion, supportsIntersectionObserver } = window.DraGiulia.dom;
+  const { $, $$, clamp, prefersReducedMotion, rafThrottle, splitWords } = window.DraGiulia.dom;
 
-  const MAX_BLUR_PX = 6;
-  const DUB_OFFSET_MS = 180; // segunda batida do "tum-tum"
+  /** Distância (fração da altura da tela) que cada bloco leva para entrar por completo. */
+  const BLOCK_TRAVEL = 0.3;
+  /** A frase acende ao longo de uma distância maior, palavra por palavra. */
+  const QUOTE_TRAVEL = 0.45;
 
   /**
-   * Fechamento (pico da página) — assinatura "ritmo de repouso".
-   * Quando a seção entra na tela, o retrato bate a 60 bpm e a frase acende
-   * duas palavras por batida, ficando mais nítida a cada batida. Depois o
-   * texto, a assinatura, a linha, o convite e o botão entram em sequência.
+   * Fechamento (pico da página), ligado à rolagem:
+   * - cada [data-scrub] entra (--p de 0 a 1) conforme sobe na tela;
+   * - a frase acende palavra por palavra (--w em cada palavra).
+   * Rolar para cima desfaz tudo. Nada prende a rolagem.
    */
   function initClosing() {
     const section = $('[data-closing]');
-    const quote = $('[data-quote]', section || document);
-    const heart = $('[data-heart]', section || document);
-    if (!section || !quote || !heart) return;
+    if (!section) return;
+    const quote = $('[data-quote]', section);
+    const blocks = $$('[data-scrub]', section);
 
     // Divide a frase em palavras (o texto original continua no HTML para quem não roda JS)
-    const words = quote.textContent.trim().split(/\s+/);
-    quote.textContent = '';
-    words.forEach((word, i) => {
-      const span = document.createElement('span');
-      span.className = 'closing__word';
-      span.textContent = word;
-      quote.append(span);
-      if (i < words.length - 1) quote.append(' ');
-    });
-    const spans = $$('.closing__word', quote);
+    const words = quote ? splitWords(quote, 'closing__word') : [];
 
-    const resolveNow = () => {
-      spans.forEach((span) => span.classList.add('is-on'));
-      section.classList.add('is-resolved');
-    };
+    const update = () => {
+      const reduce = prefersReducedMotion();
+      const viewport = window.innerHeight || 800;
+      const rect = section.getBoundingClientRect();
+      if (!reduce && (rect.bottom < 0 || rect.top > viewport)) return; // fora da tela
 
-    if (!supportsIntersectionObserver()) {
-      resolveNow();
-      return;
-    }
-
-    const play = () => {
-      if (prefersReducedMotion()) {
-        resolveNow();
-        return;
-      }
-      const beats = Math.ceil(spans.length / 2);
-      heart.style.setProperty('--beats', beats);
-      heart.classList.add('is-beating');
-
-      for (let b = 0; b < beats; b += 1) {
-        window.setTimeout(() => {
-          const blur = MAX_BLUR_PX * (1 - (b + 1) / beats);
-          quote.style.setProperty('--quote-blur', `${blur.toFixed(2)}px`);
-        }, b * BEAT_MS);
-      }
-
-      spans.forEach((span, i) => {
-        const delay = Math.floor(i / 2) * BEAT_MS + (i % 2) * DUB_OFFSET_MS;
-        window.setTimeout(() => span.classList.add('is-on'), delay);
+      blocks.forEach((block) => {
+        const top = block.getBoundingClientRect().top;
+        const p = reduce ? 1 : clamp((viewport * 0.92 - top) / (viewport * BLOCK_TRAVEL));
+        block.style.setProperty('--p', p.toFixed(3));
       });
 
-      window.setTimeout(() => section.classList.add('is-resolved'), beats * BEAT_MS + 200);
+      if (!quote) return;
+      const q = reduce
+        ? 1
+        : clamp((viewport * 0.9 - quote.getBoundingClientRect().top) / (viewport * QUOTE_TRAVEL));
+      words.forEach((word, i) => {
+        word.style.setProperty('--w', clamp(q * words.length - i).toFixed(3));
+      });
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        play();
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(section);
+    window.addEventListener('scroll', rafThrottle(update), { passive: true });
+    window.addEventListener('resize', rafThrottle(update));
+    update();
   }
 
   window.DraGiulia.modules = window.DraGiulia.modules || {};

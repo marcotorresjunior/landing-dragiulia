@@ -5,7 +5,8 @@
   const { $, $$ } = window.DraGiulia.dom;
 
   /**
-   * "Como funciona": alterna entre os painéis Presencial e Online.
+   * "Como funciona": alterna entre os painéis Presencial e Online
+   * e ajusta as mensagens da conversa de exemplo ao formato escolhido.
    */
   function initFormatToggle() {
     const root = $('[data-format-toggle]');
@@ -14,7 +15,11 @@
     const buttons = $$('[data-format]', root);
     const panels = $$('[data-format-panel]', root);
 
+    // A conversa do passo a passo usa o formato escolhido (data-format-current na seção)
+    const section = root.closest('section');
+
     const select = (format) => {
+      section?.setAttribute('data-format-current', format);
       buttons.forEach((button) => {
         button.setAttribute('aria-pressed', String(button.dataset.format === format));
       });

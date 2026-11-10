@@ -11,6 +11,43 @@
      ou pulsação.
    ========================================================================== */
 
+/* ---------- Valores ligados à rolagem, suavizados ----------
+   Os módulos de rolagem escrevem estes valores a cada quadro. Registrados com
+   @property, eles podem ter transição: entre um "dente" da rodinha do mouse e
+   outro (no Windows a rolagem anda em saltos de ~100px), o desenho desliza em
+   vez de pular. Os valores iniciais são o estado final (sem JS, tudo pronto). */
+@property --p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --w {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --hero-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .closing [data-scrub] {
+    transition: --p 220ms linear;
+  }
+
+  .closing__word {
+    transition: --w 220ms linear;
+  }
+
+  [data-hero] {
+    transition: --hero-progress 160ms linear;
+  }
+}
+
 /* ---------- Pressionar (todos os controles) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .btn:not(:disabled):active,
@@ -31,31 +68,42 @@
   }
 }
 
-/* ---------- Entrada dos blocos (data-reveal) ---------- */
+/* ---------- Entrada dos blocos (data-reveal) ----------
+   Partes práticas: curto e discreto (0,45 s, 8px, sem desfoque), como nas
+   referências (On, NovoCare). O ritmo lento e o desfoque ficam só no hero e
+   no fechamento, onde a emoção pede. */
 @media (prefers-reduced-motion: no-preference) {
   .has-motion [data-reveal] {
     opacity: 0;
+    translate: 0 8px;
+    transition:
+      opacity var(--duration-reveal) var(--ease-soft),
+      translate var(--duration-reveal) var(--ease-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* Hero: entrada mais lenta e com leve desfoque (primeira impressão) */
+  .has-motion .hero [data-reveal] {
     translate: 0 10px;
     filter: blur(3px);
     transition:
-      opacity var(--duration-reveal) var(--ease-soft),
-      translate 900ms var(--ease-soft),
-      filter var(--duration-reveal) var(--ease-soft);
+      opacity var(--duration-reveal-soft) var(--ease-soft),
+      translate var(--duration-reveal-soft) var(--ease-soft),
+      filter var(--duration-reveal-soft) var(--ease-soft);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
   /* Dúvidas: silêncio antes do pico, só esmaecimento */
   .has-motion .section--quiet [data-reveal] {
     translate: none;
-    filter: none;
-    transition: opacity 900ms var(--ease-soft);
+    transition: opacity var(--duration-reveal) var(--ease-soft);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .has-motion [data-reveal] {
     opacity: 0;
-    transition: opacity 600ms ease-out;
+    transition: opacity 400ms ease-out;
     transition-delay: var(--reveal-delay, 0ms);
   }
 }
@@ -72,53 +120,51 @@
   .has-motion .service-grid:not(.is-settled) > *,
   .has-motion .gallery:not(.is-settled) > * {
     opacity: 0;
-    translate: -16px 0;
+    translate: -12px 0;
     transition:
       opacity var(--duration-reveal) var(--ease-soft),
-      translate 900ms var(--ease-soft);
-    transition-delay: calc(var(--n, 0) * 140ms);
+      translate var(--duration-reveal) var(--ease-soft);
+    transition-delay: calc(var(--n, 0) * 80ms);
   }
 
   .has-motion .gallery:not(.is-settled) > * {
-    translate: 0 16px;
+    translate: 0 12px;
   }
 
   /* Avaliações: a faixa desliza da direita (lateral = opções) */
   .has-motion .reviews {
     opacity: 0;
-    translate: 40px 0;
+    translate: 24px 0;
     transition:
-      opacity 900ms var(--ease-soft),
-      translate 1100ms var(--ease-soft);
+      opacity 500ms var(--ease-soft),
+      translate 600ms var(--ease-soft);
   }
 
   /* Formulário: card, depois cada pergunta, depois cada opção */
   .has-motion .booking {
     opacity: 0;
-    translate: 0 16px;
+    translate: 0 12px;
     transition:
-      opacity 900ms var(--ease-soft),
-      translate 1000ms var(--ease-soft);
+      opacity 500ms var(--ease-soft),
+      translate 550ms var(--ease-soft);
   }
 
   .has-motion .booking .booking__item {
     opacity: 0;
-    translate: 0 10px;
-    filter: blur(2px);
+    translate: 0 6px;
     transition:
-      opacity var(--duration-reveal) var(--ease-soft),
-      translate 900ms var(--ease-soft),
-      filter var(--duration-reveal) var(--ease-soft);
+      opacity 400ms var(--ease-soft),
+      translate 400ms var(--ease-soft);
     transition-delay: var(--d, 0ms);
   }
 
   .has-motion .booking:not(.is-settled) .booking__options > * {
     opacity: 0;
-    translate: 0 6px;
+    translate: 0 4px;
     transition:
-      opacity 600ms var(--ease-soft),
-      translate 700ms var(--ease-soft);
-    transition-delay: calc(var(--d, 0ms) + 160ms + var(--n, 0) * 45ms);
+      opacity 300ms var(--ease-soft),
+      translate 300ms var(--ease-soft);
+    transition-delay: calc(var(--d, 0ms) + 100ms + var(--n, 0) * 25ms);
   }
 }
 
@@ -129,7 +175,7 @@
   .has-motion .booking,
   .has-motion .booking .booking__item {
     opacity: 0;
-    transition: opacity 600ms ease-out;
+    transition: opacity 400ms ease-out;
   }
 }
 
@@ -146,37 +192,90 @@
 
 /* Ordem de entrada das perguntas (segue a leitura em duas colunas) */
 .booking__item--d1 {
-  --d: 120ms;
+  --d: 80ms;
 }
 .booking__item--d2 {
-  --d: 200ms;
+  --d: 140ms;
 }
 .booking__item--d3 {
-  --d: 320ms;
+  --d: 200ms;
 }
 .booking__item--d4 {
-  --d: 400ms;
+  --d: 260ms;
 }
 .booking__item--d5 {
-  --d: 560ms;
+  --d: 360ms;
 }
 
-/* ---------- Hero: profundidade em camadas (rolagem) ---------- */
+/* ---------- Hero: na rolagem, a foto sobe com a página e os textos sobem
+   mais rápido que ela (a direita um pouco mais), com um leve atraso ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__plane {
-    translate: 0 calc(var(--hero-progress, 0) * 90px);
+  .hero__intro {
+    translate: 0 calc(var(--hero-progress, 0) * -90px);
+    transition: translate 260ms ease-out;
   }
 
-  .hero__portrait {
-    translate: 0 calc(var(--hero-progress, 0) * 40px);
+  .hero__aside {
+    translate: 0 calc(var(--hero-progress, 0) * -150px);
+    transition: translate 420ms ease-out;
   }
 
-  .hero__card {
-    translate: 0 calc(var(--hero-progress, 0) * -70px);
+  /* Empilhados (até 1100px), velocidades diferentes fariam um bloco encostar no outro */
+  @media (max-width: 1100px) {
+    .hero__intro,
+    .hero__aside {
+      translate: none;
+    }
   }
 
-  .hero__text {
-    translate: 0 calc(var(--hero-progress, 0) * 30px);
+  .hero__status-dot {
+    animation: status-pulse calc(var(--beat) * 2) ease-out infinite;
+  }
+
+  /* A marca se desenha uma vez ao abrir a página */
+  .hero__mark path {
+    stroke-dasharray: 100;
+    animation: mark-draw 2200ms var(--ease-soft) 300ms both;
+  }
+
+  .hero__mark path.hero__mark-pulse {
+    animation-delay: 1100ms;
+  }
+}
+
+@keyframes mark-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-status-online) 45%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-status-online) 0%, transparent);
+  }
+}
+
+/* ---------- Faixa corrida: anda sozinha, pausa com o mouse em cima ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .marquee__track {
+    animation: marquee 45s linear infinite;
+  }
+
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
   }
 }
 
@@ -184,7 +283,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .has-motion [data-wipe] {
     clip-path: inset(0 100% 0 0);
-    transition: clip-path 1200ms var(--ease-soft) 400ms;
+    transition: clip-path 900ms var(--ease-soft) 250ms;
   }
 
   .has-motion .is-in [data-wipe] {
@@ -207,16 +306,92 @@
   }
 }
 
-.has-motion .step:not(.is-lit) .step__dot {
-  background: var(--color-bg);
-  color: var(--color-primary);
+/* ---------- Como funciona: conversa que acompanha os passos ----------
+   chat-steps.js marca .is-shown nas mensagens do passo que chegou na linha de
+   leitura e .is-active/.is-done nos passos. Sem JS, tudo aparece pronto. */
+.has-motion .msg {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.has-motion .msg.is-shown {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* Passos: entram no seu lugar da pilha quando chegam (.is-shown) */
+.has-motion .chat-step:not(.is-shown) {
+  opacity: 0;
+}
+
+.has-motion .chat-step:not(.is-done)::after {
+  background: var(--color-line);
+}
+
+.has-motion .chat-step,
+.has-motion .chat-step::after {
+  transition:
+    opacity 300ms ease-out,
+    background-color 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion .chat-step:not(.is-shown) {
+    translate: 0 24px;
+  }
+
+  .has-motion .chat-step {
+    transition:
+      opacity 350ms ease-out,
+      translate 450ms var(--ease-soft);
+  }
+}
+
+/* No celular, passos concluídos ficam só com o título (a pilha cabe embaixo do aparelho) */
+@media (max-width: 899px) {
+  .chat-step__text {
+    max-height: 5em;
+    overflow: hidden;
+    transition:
+      max-height 300ms var(--ease-soft),
+      opacity 200ms ease-out;
+  }
+
+  .has-motion .chat-step.is-done .chat-step__text {
+    max-height: 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion .msg {
+    translate: 0 10px;
+    transition:
+      grid-template-rows 350ms var(--ease-soft),
+      opacity 250ms ease-out,
+      translate 350ms var(--ease-soft);
+  }
+
+  .has-motion .msg.is-shown {
+    translate: 0 0;
+  }
+
+  .has-motion .msg--out .msg__bubble {
+    transform-origin: right bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-motion .msg {
+    transition: opacity 200ms ease-out;
+  }
 }
 
 /* ---------- Consultório: o mapa assenta ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .has-motion [data-settle] {
     scale: 1.05;
-    transition: scale 1600ms var(--ease-soft);
+    transition: scale 900ms var(--ease-soft);
   }
 
   .has-motion .is-in [data-settle] {
@@ -224,149 +399,46 @@
   }
 }
 
-/* ---------- Dúvidas: resposta entra suave ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .faq__item[open] .faq__answer {
-    animation: answer-in 250ms var(--ease-standard) both;
-  }
-}
-
-@keyframes answer-in {
-  from {
-    opacity: 0;
-    translate: 0 -6px;
-  }
-}
-
-/* ---------- Fechamento: o pico ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .closing {
-    min-height: 180vh;
-  }
-
-  .closing__stage {
-    position: sticky;
-    top: 0;
-    display: flex;
-    align-items: center;
-    min-height: 100vh;
-  }
-
-  /* Frase visível em cinza claro e desfocada; fica nítida a cada batida */
-  .has-motion .closing__word {
-    display: inline-block;
-    color: var(--color-ink-pending);
-    filter: blur(var(--quote-blur, 6px));
-    transition:
-      color 900ms var(--ease-soft),
-      filter 700ms var(--ease-soft);
-  }
-
-  .has-motion .closing__after {
-    opacity: 0;
-    translate: 0 12px;
-    filter: blur(3px);
-    transition:
-      opacity 900ms var(--ease-soft),
-      translate 1000ms var(--ease-soft),
-      filter 900ms var(--ease-soft);
-  }
-
-  /* Assinatura: escrita da esquerda para a direita */
-  .has-motion .closing__after--write {
-    opacity: 1;
-    translate: none;
-    filter: none;
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 1400ms cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .has-motion .is-resolved .closing__after--write {
-    clip-path: inset(0 0 0 0);
-  }
-
-  /* Linha: abre do centro */
-  .has-motion .closing__after--grow {
-    opacity: 1;
-    translate: none;
-    filter: none;
-    scale: 0 1;
-    transition: scale 1000ms var(--ease-soft);
-  }
-
-  .has-motion .is-resolved .closing__after--grow {
-    scale: 1 1;
-  }
-
-  /* Botão: cresce até o tamanho final e fica */
-  .has-motion .closing__after--pop {
-    translate: none;
-    filter: none;
-    scale: 0.94;
-    transition:
-      opacity 900ms var(--ease-soft),
-      scale 1000ms var(--ease-soft);
-  }
-
-  .has-motion .is-resolved .closing__after--pop {
-    scale: 1;
-  }
-
-  /* Batida: retrato e anel em "tum-tum" */
-  .closing__heart.is-beating .closing__portrait {
-    animation: lubdub-scale var(--beat) ease-out var(--beats, 1);
-  }
-
-  .closing__heart.is-beating::after {
-    animation: lubdub-ring var(--beat) ease-out var(--beats, 1);
-  }
-}
-
+/* ---------- Dúvidas: sem mola com movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .has-motion .closing__word {
-    color: var(--color-ink-pending);
-    transition: color 600ms ease-out;
-  }
-
-  .has-motion .closing__after {
-    opacity: 0;
-    transition: opacity 600ms ease-out;
+  .faq__item,
+  .faq__question::after {
+    transition-duration: 0ms;
   }
 }
 
-.has-motion .closing__word.is-on {
-  color: var(--color-ink);
-  filter: blur(0);
+/* ---------- Fechamento: o pico, ligado à rolagem ----------
+   O JS define --p (0 a 1) em cada [data-scrub] conforme ele sobe na tela, e
+   --w (0 a 1) em cada palavra da frase. Rolar para cima desfaz tudo.
+   Sem JS ou com movimento reduzido, tudo fica em 1 (visível). */
+@media (prefers-reduced-motion: no-preference) {
+  .closing [data-scrub] {
+    opacity: var(--p, 1);
+    translate: 0 calc((1 - var(--p, 1)) * 32px);
+  }
+
+  /* Retrato: o arco cresce de leve e a foto sobe de dentro dele */
+  .closing__visual[data-scrub] {
+    translate: none;
+  }
+
+  .closing__visual .closing__arch {
+    scale: calc(0.9 + 0.1 * var(--p, 1));
+  }
+
+  .closing__visual .closing__portrait {
+    translate: -50% calc((1 - var(--p, 1)) * 18%);
+  }
+
+  /* Linha do convite abre conforme o bloco entra */
+  .closing__cta .closing__rule {
+    scale: var(--p, 1) 1;
+  }
 }
 
-.has-motion .is-resolved .closing__after {
-  opacity: 1;
-  translate: 0 0;
-  filter: none;
-  transition-delay: var(--t, 0s);
-}
-
-/* Sequência depois da frase */
-.closing__after--step1 {
-  --t: 0s;
-}
-.closing__after--step2 {
-  --t: 0.35s;
-}
-.closing__after--step3 {
-  --t: 0.8s;
-}
-.closing__after--step4 {
-  --t: 1.15s;
-}
-.closing__after--step5 {
-  --t: 1.7s;
-}
-.closing__after--step6 {
-  --t: 2s;
-}
-.closing__after--step7 {
-  --t: 2.35s;
+/* Frase: acende palavra por palavra com a rolagem (sem batida no texto) */
+.closing__word {
+  opacity: calc(0.18 + 0.82 * var(--w, 1));
 }
 
 @keyframes lubdub-scale {
@@ -451,5 +523,60 @@
 
   .fab.is-visible {
     transition-delay: 0s;
+  }
+}
+
+/* ---------- Gaveta do menu ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open] {
+    animation: drawer-in 300ms var(--ease-soft) both;
+  }
+
+  .drawer[open]::backdrop {
+    animation: fadeIn 300ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer[open] {
+    animation: fadeIn 200ms ease-out both;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    translate: 100% 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Sublinhado que cresce no hover (ref. NovoCare) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .link-grow,
+  .link-on-feature,
+  .site-footer__col a,
+  .site-footer__links a {
+    transition:
+      background-size 300ms var(--ease-standard),
+      color 200ms ease;
+  }
+}
+
+/* ---------- Cabeçalho: sem mola com movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .site-header__bar,
+  .site-header.is-compact .site-header__bar,
+  .brand__text,
+  .is-compact .brand__text,
+  .brand__meta,
+  .is-compact .brand__meta,
+  .site-nav__hover.is-moving {
+    transition-duration: 0ms;
+    transition-delay: 0ms;
   }
 }

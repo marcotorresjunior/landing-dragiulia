@@ -2,29 +2,55 @@
    Seções da página, na ordem em que aparecem
    ========================================================================== */
 
-/* ---------- Cabeçalho ---------- */
+/* ---------- Cabeçalho redimensionável (ref. Aceternity "Resizable Navbar") ----------
+   No topo, a barra ocupa a largura do container, sem fundo. Ao rolar (header.js
+   adiciona .is-compact), ela encolhe para uma pílula flutuante com fundo
+   translúcido e desfoque. A altura externa é fixa para o conteúdo não pular. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid #e0e0e0;
-  background: var(--color-bg);
-  transition: box-shadow 200ms ease-out;
-}
-
-.site-header.is-scrolled {
-  box-shadow:
-    0 1px 0 #e0e0e0,
-    0 6px 16px rgb(0 0 0 / 0.06);
+  display: flex;
+  align-items: center;
+  height: var(--header-offset);
+  pointer-events: none; /* a área transparente em volta da pílula não bloqueia cliques */
 }
 
 .site-header__bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding-block: 14px;
+  min-height: 60px;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  pointer-events: auto;
+  transition:
+    max-width var(--duration-resize) var(--ease-resize),
+    padding var(--duration-resize) var(--ease-resize),
+    translate var(--duration-resize) var(--ease-resize),
+    background-color 300ms ease-out,
+    box-shadow 300ms ease-out,
+    backdrop-filter 300ms ease-out;
+}
+
+/* Ao encolher, o inverso da abertura: o nome sai primeiro e só depois a barra
+   diminui (atraso de 200ms nas medidas). Ao abrir, a barra vai na hora. */
+.site-header.is-compact .site-header__bar {
+  max-width: var(--header-compact-w);
+  padding-inline: 10px;
+  translate: 0 10px;
+  background-color: var(--color-header-glass);
+  box-shadow: var(--shadow-header-glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    max-width var(--duration-resize) var(--ease-resize) 200ms,
+    padding var(--duration-resize) var(--ease-resize) 200ms,
+    translate var(--duration-resize) var(--ease-resize) 200ms,
+    background-color 300ms ease-out 150ms,
+    box-shadow 300ms ease-out 150ms,
+    backdrop-filter 300ms ease-out 150ms;
 }
 
 .brand {
@@ -37,36 +63,108 @@
 .brand__text {
   display: flex;
   flex-direction: column;
-}
-
-.brand__name {
-  font-size: 1.125rem;
-  font-weight: 700;
+  max-width: 300px;
+  overflow: hidden;
+  white-space: nowrap;
+  /* Ao voltar ao topo, o nome entra com atraso: primeiro a barra se abre,
+     depois o espaço do nome, e por último o nome aparece deslizando */
+  transition:
+    max-width var(--duration-resize) var(--ease-resize) 150ms,
+    opacity 450ms ease-out 380ms,
+    translate 550ms var(--ease-soft) 330ms;
 }
 
 .brand__meta {
+  max-height: 1.5em;
+  transition:
+    max-height var(--duration-resize) var(--ease-resize) 150ms,
+    opacity 450ms ease-out 380ms;
+}
+
+/* Ao encolher, o nome sai na hora; o espaço dele fecha junto com a barra */
+/* Na pílula do computador fica só o logo; no celular, só o nome */
+@media (min-width: 1041px) {
+  .is-compact .brand__text {
+    max-width: 0;
+    opacity: 0;
+    translate: -8px 0;
+    transition:
+      max-width var(--duration-resize) var(--ease-resize) 200ms,
+      opacity 180ms ease-out,
+      translate 180ms ease-out;
+  }
+}
+
+.is-compact .brand__meta {
+  max-height: 0;
+  opacity: 0;
+  transition:
+    max-height var(--duration-resize) var(--ease-resize) 200ms,
+    opacity 180ms ease-out;
+}
+
+.brand__name {
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* A linha do CRM tem a mesma largura do nome (ajustada em header.js, que
+   calcula o tamanho da letra e o espaçamento a partir do texto real) */
+.brand__meta {
+  width: max-content;
   font-size: var(--text-xs);
+  white-space: nowrap;
   color: var(--color-ink-muted);
 }
 
 .site-nav {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-6);
+  gap: 0;
   font-size: 0.9375rem;
 }
 
 .site-nav__link {
   position: relative;
-  padding-block: 6px;
+  z-index: 1;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
   text-decoration: none;
+}
+
+/* Fundo que desliza até o link sob o mouse ou o foco (nav-hover em header.js) */
+.site-nav__hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--hover-w, 0);
+  height: var(--hover-h, 0);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-strong);
+  opacity: 0;
+  translate: var(--hover-x, 0) var(--hover-y, 0);
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+}
+
+.site-nav__hover.is-on {
+  opacity: 1;
+}
+
+.site-nav__hover.is-moving {
+  transition:
+    opacity 150ms ease-out,
+    translate 300ms var(--ease-resize),
+    width 300ms var(--ease-resize);
 }
 
 .site-nav__link::after {
   content: '';
   position: absolute;
-  inset-inline: 0;
-  bottom: 0;
+  inset-inline: 14px;
+  bottom: 4px;
   height: 2px;
   border-radius: 1px;
   background: currentColor;
@@ -79,116 +177,338 @@
   scale: 1 1;
 }
 
-/* O cabeçalho só cabe numa linha acima de ~1040px: abaixo disso, deixa de ser fixo
-   e o menu vira uma faixa horizontal rolável. */
+/* Abaixo de ~1040px o cabeçalho não cabe numa linha: o menu e o botão vão para
+   uma gaveta lateral (ref. On, Loja Três) e o cabeçalho continua fixo e compacto. */
+.menu-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.site-header .menu-toggle {
+  display: none;
+}
+
+@media (hover: hover) {
+  .menu-toggle:hover {
+    background: var(--color-surface);
+  }
+}
+
 @media (max-width: 1040px) {
-  .site-header {
-    position: static;
+  .site-nav,
+  .site-header__cta {
+    display: none;
   }
 
-  .site-nav {
-    flex-wrap: nowrap;
-    width: 100%;
-    overflow-x: auto;
-    padding-bottom: 6px;
+  .site-header .menu-toggle {
+    display: inline-grid;
   }
 
-  .site-nav__link {
-    white-space: nowrap;
+  /* No celular a pílula só ganha margem lateral */
+  .site-header__bar {
+    max-width: 100%;
+  }
+
+  .site-header.is-compact .site-header__bar {
+    max-width: calc(100% - 20px);
+    padding-inline: 10px 6px;
   }
 }
 
-/* ---------- Hero ---------- */
-.hero {
-  background: var(--color-surface);
+/* ---------- Gaveta do menu (dialog nativo) ---------- */
+.drawer {
+  width: min(360px, 88vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-float);
 }
 
-.hero__inner {
+.drawer::backdrop {
+  background: rgb(63 51 36 / 0.22);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.drawer__panel {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-14);
-  padding-block: 4.5rem;
-}
-
-.hero__text {
-  display: flex;
-  flex: 1 1 480px;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-8);
+  min-height: 100%;
+  padding: var(--space-5) var(--space-6) var(--space-8);
+}
+
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.drawer__nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.drawer__link::after {
+  content: '→';
+  color: var(--color-ink-muted);
+}
+
+.drawer__cta {
+  margin-top: auto;
+}
+
+/* ---------- Hero ----------
+   Retrato sem fundo no centro, com uma marca em traço atrás; a base da foto
+   encosta na faixa corrida logo abaixo. Os textos ficam nas colunas laterais e avançam sobre os ombros da
+   foto, sem chegar ao rosto (a coluna do meio tem 42% da largura do retrato). */
+.hero {
+  /* a altura da seção acompanha a foto: a cabeça começa 20px abaixo do menu */
+  --hero-photo-h: clamp(440px, 64vh, 640px);
+  --hero-h: calc(var(--hero-photo-h) + 18px); /* 18px + ~2px de cabelo transparente no PNG = 20px */
+  --hero-photo-w: calc(var(--hero-photo-h) * 786 / 760);
+  overflow: clip;
+  background: var(--color-bg);
+}
+
+.hero__stage {
+  position: relative;
+  display: grid;
+  /* coluna do meio um pouco mais estreita que a foto: os textos encostam de
+     leve nos ombros da Dra., o que dá mais largura ao título */
+  grid-template-columns: minmax(0, 1fr) calc(var(--hero-photo-w) * 0.42) minmax(0, 1fr);
+  column-gap: var(--space-6);
+  align-items: center; /* textos no meio da altura da seção */
+  height: var(--hero-h);
+}
+
+/* Marca atrás da Dra., centralizada na altura do rosto e dos ombros */
+.hero__mark {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  width: min(1100px, calc(var(--hero-photo-w) * 2.1));
+  height: auto;
+  translate: -50% 0;
+  fill: none;
+  stroke: var(--color-hero-mark);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.hero__figure {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__photo {
+  position: absolute;
+  inset-inline: -50vw; /* faixa larga + margin auto: centraliza mesmo se a foto for maior que a coluna */
+  bottom: 0;
+  width: auto;
+  max-width: none;
+  height: var(--hero-photo-h);
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.hero__intro,
+.hero__aside {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 
+.hero__intro {
+  grid-column: 1;
+  gap: var(--space-5);
+}
+
+/* Texto da direita alinhado à borda: só o título avança sobre a foto; o
+   texto pequeno fica fora do braço da Dra. para ler bem */
+.hero__aside {
+  grid-column: 3;
+  justify-self: end;
+  align-items: flex-end;
+  gap: var(--space-5);
+  max-width: 400px;
+  text-align: right;
+}
+
+.hero__aside .button-row {
+  justify-content: flex-end;
+}
+
+/* Selo de status com o ponto verde pulsando no ritmo de repouso */
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+.hero__status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-status-online);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-status-online) 18%, transparent);
+}
+
+/* Título em linhas fixas no computador (uma por <span>) */
 .hero__title {
-  font-size: var(--text-h1);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 2.1vw + 0.6rem, 2.875rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.hero__line {
+  display: block;
+  white-space: nowrap;
 }
 
 .hero__lead {
-  font-size: var(--text-xl);
+  font-size: var(--text-md);
   line-height: 1.55;
   color: var(--color-ink-soft);
 }
 
 .hero__credential {
-  font-size: var(--text-sm);
+  max-width: 36ch; /* não encosta no cabelo da Dra. */
+  font-size: var(--text-xs);
   color: var(--color-ink-muted);
 }
 
-.hero__art {
-  position: relative;
-  flex: 1 1 380px;
-  min-width: 0;
-  height: 520px;
-}
+/* Até 1100px não há espaço lateral: foto em cima, textos embaixo, centralizados */
+@media (max-width: 1100px) {
+  .hero {
+    /* cabe na largura da tela (a foto é quase quadrada) */
+    --hero-photo-h: min(50vh, 460px, 92vw);
+  }
 
-.hero__plane {
-  position: absolute;
-  inset: 48px 96px 96px 0;
-  border: 2px dashed #c4c4c4;
-  border-radius: 50%;
-  background: #ebebeb;
-}
+  .hero__stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    height: auto;
+    padding-top: calc(var(--hero-photo-h) + var(--space-2));
+    padding-bottom: var(--space-12);
+    text-align: center;
+  }
 
-.hero__portrait {
-  position: absolute;
-  inset: 0 0 0 48px;
-}
+  .hero__mark {
+    top: 0;
+    width: min(760px, 170vw);
+  }
 
-.hero__card {
-  position: absolute;
-  inset-inline-start: 0;
-  bottom: 48px;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  max-width: 240px;
-  padding: 14px 18px;
-  border-radius: 14px;
-  background: var(--color-bg);
-  box-shadow: var(--shadow-float);
-}
+  .hero__figure {
+    bottom: auto;
+    height: var(--hero-photo-h);
+  }
 
-.hero__card-title {
-  font-size: var(--text-md);
-  font-weight: 600;
-}
+  .hero__intro,
+  .hero__aside {
+    grid-column: 1;
+    align-items: center;
+  }
 
-.hero__card-text {
-  font-size: var(--text-sm);
-  color: var(--color-ink-muted);
+  .hero__aside {
+    max-width: 520px;
+    justify-self: center;
+    text-align: center;
+  }
+
+  .hero__title {
+    max-width: 18ch;
+  }
+
+  .hero__line {
+    display: inline;
+    white-space: normal;
+  }
+
+  .hero .button-row {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 560px) {
-  .hero__art {
-    height: 420px;
+  .hero__status {
+    font-size: 0.75rem;
+    white-space: nowrap;
   }
+}
 
-  .hero__portrait {
-    inset: 0 0 0 24px;
-  }
+/* ---------- Faixa corrida (logo abaixo do hero) ----------
+   Marca a passagem do hero para o resto da página. O conteúdo vem duplicado
+   (a cópia é aria-hidden) para o loop não ter emenda. */
+.marquee {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding-block: 18px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+}
+
+.marquee__group {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding-inline-end: var(--space-6);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.marquee__sep {
+  flex: none;
+  opacity: 0.75;
 }
 
 /* ---------- Sobre ---------- */
@@ -202,7 +522,14 @@
 .about__photo {
   flex: 1 1 360px;
   min-width: 0;
+  height: auto;
   min-height: 440px;
+  max-height: 640px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: var(--radius-xs);
+  border-start-end-radius: var(--radius-organic);
 }
 
 .about__text {
@@ -222,6 +549,10 @@
 .about__education-title {
   font-size: 0.9375rem;
   font-weight: 600;
+}
+
+.about .quote {
+  background: var(--color-bg);
 }
 
 /* ---------- Atendimentos ---------- */
@@ -257,6 +588,28 @@
     box-shadow 200ms var(--ease-standard);
 }
 
+/* Ícones de traço (base Lucide, licença ISC), no mesmo tom da terracota */
+.service-card__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-xs);
+  background: var(--color-primary-subtle);
+  color: var(--color-accent);
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
+}
+
+@media (hover: hover) {
+  .service-card:hover .service-card__icon {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+}
+
 .service-card__title {
   font-size: var(--text-h3);
 }
@@ -265,7 +618,7 @@
   flex: 1;
   font-size: 0.9375rem;
   line-height: 1.55;
-  color: #555555;
+  color: var(--color-ink-soft);
 }
 
 .service-card__cta {
@@ -299,7 +652,8 @@
   gap: var(--space-8);
   padding: var(--space-8);
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xs);
+  border-end-start-radius: var(--radius-organic-sm);
 }
 
 .format-panel[hidden] {
@@ -321,75 +675,327 @@
   color: var(--color-ink);
 }
 
-.steps {
-  position: relative;
-}
-
-.steps__list {
+/* Passo a passo como conversa de WhatsApp: celular parado (sticky) à esquerda,
+   passos de cima para baixo à direita. Cada passo, ao chegar na linha de leitura,
+   mostra as suas mensagens no celular (chat-steps.js). */
+.chat-steps {
+  --phone-w: 300px;
+  --phone-h: min(600px, 74vh);
+  --sticky-top: max(calc(var(--header-offset) + var(--space-4)), calc(50vh - var(--phone-h) / 2));
+  --step-travel: 22vh; /* rolagem por passo */
+  --step-gap: var(--space-5);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: var(--space-5);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-16);
+  /* celular + 4 passos + uma pausa no fim (0,7 passo), com tudo parado na tela */
+  min-height: calc(var(--phone-h) + 4.7 * var(--step-travel));
 }
 
-.step {
+.chat-steps__visual {
+  position: sticky;
+  top: var(--sticky-top);
+  align-self: start;
+  display: flex;
+  justify-content: center;
+}
+
+/* Celular minimalista: só o contorno da tela */
+.phone {
+  width: var(--phone-w);
+  height: var(--phone-h);
+  margin: 0;
+  padding: 8px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 44px;
+  background: var(--color-bg);
+}
+
+.phone__screen {
   display: flex;
   flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 36px;
+  background: var(--color-chat-bg);
+}
+
+.phone__head {
+  display: flex;
   align-items: center;
   gap: 10px;
-  text-align: center;
+  padding: 26px 16px 12px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-bg);
 }
 
-.step__dot {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 2px solid var(--color-primary);
+.phone__avatar {
+  flex: none;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: 700;
-  transition:
-    background-color 250ms ease-out,
-    color 250ms ease-out;
+  object-fit: cover;
+  object-position: 50% 28%;
 }
 
-.step__title {
-  font-size: var(--text-base);
+.phone__contact {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.phone__name {
+  overflow: hidden;
+  font-size: 0.875rem;
   font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.step__text {
-  font-size: var(--text-md);
-  color: #555555;
+.phone__status {
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
 }
 
-/* Linha que liga o centro do 1º ao centro do 4º círculo (só com 4 colunas) */
-.steps__line {
+/* Conversa ancorada embaixo: as mais antigas sobem e somem no topo */
+.chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  margin: 0;
+  padding: 0 12px 10px;
+  overflow: hidden;
+  list-style: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40px);
+  mask-image: linear-gradient(to bottom, transparent, #000 40px);
+}
+
+.chat__day {
+  align-self: center;
+  margin-bottom: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  font-size: 0.6875rem;
+  color: var(--color-ink-muted);
+}
+
+/* Cada mensagem é uma linha de grade que abre de 0 até a altura real */
+.msg {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.msg__inner {
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.msg--out .msg__inner {
+  justify-content: flex-end;
+}
+
+.msg__bubble {
+  max-width: 82%;
+  margin-top: 6px;
+  padding: 7px 10px 6px;
+  border-radius: 14px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  box-shadow: 0 1px 0 rgb(63 51 36 / 0.06);
+}
+
+.msg--in .msg__bubble {
+  border-end-start-radius: 4px;
+  background: var(--color-chat-in);
+}
+
+.msg--out .msg__bubble {
+  border-end-end-radius: 4px;
+  background: var(--color-chat-out);
+}
+
+.msg__meta {
+  display: inline-flex;
+  float: inline-end;
+  align-items: center;
+  gap: 3px;
+  margin: 6px 0 -2px 10px;
+  font-size: 0.625rem;
+  color: var(--color-ink-muted);
+}
+
+.msg__ticks {
+  color: var(--color-accent);
+}
+
+.msg__file {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-inline-end: 8px;
+  border-radius: 8px;
+  background: var(--color-primary-subtle);
+  color: var(--color-accent);
+  vertical-align: middle;
+}
+
+.msg__file-name {
+  font-weight: 500;
+}
+
+/* Variante de texto conforme o formato escolhido acima (Presencial/Online) */
+[data-variant='online'],
+[data-format-current='online'] [data-variant='presencial'] {
   display: none;
 }
 
-@media (min-width: 1000px) {
-  .steps__line {
-    position: absolute;
-    top: 19px;
-    inset-inline-start: calc((100% - 60px) / 8);
+[data-format-current='online'] [data-variant='online'] {
+  display: inline;
+}
+
+.phone__input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 14px;
+}
+
+.phone__field {
+  flex: 1;
+  padding: 8px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+.phone__send {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* Passos empilhados: a lista fica parada ao lado do celular e cada passo
+   entra no seu lugar, de cima para baixo, conforme a rolagem (chat-steps.js). */
+.chat-steps__list {
+  position: sticky;
+  top: calc(var(--sticky-top) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--step-gap);
+  align-self: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-step {
+  position: relative;
+  display: flex;
+  gap: var(--space-5);
+}
+
+/* Trecho de linha até a bolinha do próximo passo */
+.chat-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 19px;
+  top: 46px;
+  bottom: calc(-1 * var(--step-gap) + 6px);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--color-primary);
+}
+
+.chat-step__dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-on-primary);
+}
+
+.chat-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: 6px;
+}
+
+.chat-step__title {
+  font-size: clamp(1.25rem, 1vw + 1rem, 1.625rem);
+}
+
+.chat-step__text {
+  max-width: 36ch;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+
+/* Celular e tablet: o celular fica preso no topo e os passos passam por baixo */
+@media (max-width: 899px) {
+  /* Bloco comum (não grade): o celular e a lista ficam presos um embaixo do outro */
+  .chat-steps {
+    --phone-w: min(240px, 64vw);
+    --phone-h: clamp(300px, 46vh, 420px);
+    --step-gap: var(--space-3);
     display: block;
-    width: calc((100% + 20px) * 0.75);
-    height: 2px;
-    border-radius: 1px;
-    background: var(--color-line);
+    min-height: calc(var(--phone-h) + 240px + 4.7 * var(--step-travel));
   }
 
-  .steps__fill {
-    display: block;
-    height: 100%;
-    border-radius: 1px;
-    background: var(--color-primary);
-    transform-origin: left center;
-    scale: var(--steps-progress, 1) 1;
+  .chat-steps__visual {
+    top: var(--header-offset);
+    z-index: 2;
+    padding-bottom: var(--space-4);
+    background: linear-gradient(var(--color-bg) 85%, transparent);
+    /* cobre também a faixa atrás do cabeçalho (transparente), para a linha dos passos não aparecer ali */
+    box-shadow: 0 calc(-1 * var(--header-offset)) 0 var(--color-bg);
+  }
+
+  .phone {
+    padding: 6px;
+    border-radius: 34px;
+  }
+
+  .phone__screen {
+    border-radius: 28px;
+  }
+
+  .phone__head {
+    padding: 18px 12px 8px;
+  }
+
+  .msg__bubble {
+    font-size: 0.75rem;
+  }
+
+  .chat-steps__list {
+    top: calc(var(--header-offset) + var(--phone-h) + 28px);
+  }
+
+  .chat-step__title {
+    font-size: 1.125rem;
+  }
+
+  .chat-step__text {
+    font-size: 0.9375rem;
   }
 }
 
@@ -397,20 +1003,30 @@
 .carousel-controls {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-4);
 }
 
-.carousel-controls__count {
-  min-width: 36px;
-  font-size: var(--text-md);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-ink-muted);
-  text-align: center;
+/* Controles e links do Google numa linha só, embaixo dos cards (seção mais baixa) */
+.reviews-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+@media (max-width: 560px) {
+  .reviews-bar {
+    flex-direction: column;
+  }
 }
 
 .reviews {
+  /* isola a faixa: sem isso, com movimento reduzido e a faixa ainda invisível,
+     o Chrome somava os cards fora da tela à largura da página (rolagem lateral) */
+  contain: paint;
   display: grid;
-  grid-auto-columns: calc((100% - 40px) / 3);
+  grid-auto-columns: calc((100% - 20px) / 2);
   grid-auto-flow: column;
   gap: var(--space-5);
   overflow-x: auto;
@@ -427,32 +1043,49 @@
   scroll-snap-align: start;
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 899px) {
   .reviews {
-    grid-auto-columns: calc((100% - 20px) / 2 - 32px);
+    grid-auto-columns: 88%;
   }
 }
 
-@media (max-width: 560px) {
-  .reviews {
-    grid-auto-columns: 85%;
-  }
-}
-
+/* Card horizontal: aspas à esquerda, avaliação à direita */
 .review {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
   min-width: 0;
-  padding: 28px;
+  padding: 22px 26px;
   border-radius: var(--radius-lg);
   background: var(--color-bg);
+}
+
+.review__mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding-top: 16px;
+  background: var(--color-primary-subtle);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.review__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
 }
 
 .review__stars {
   font-size: var(--text-md);
   letter-spacing: 2px;
-  color: #555555;
+  color: var(--color-accent);
 }
 
 .review__author {
@@ -467,7 +1100,8 @@
   gap: var(--space-8);
   width: 100%;
   padding: var(--space-10);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-xs);
+  border-end-end-radius: var(--radius-organic);
   background: var(--color-bg);
   color: var(--color-ink);
   box-shadow: var(--shadow-form);
@@ -529,6 +1163,17 @@
   flex: 999 1 520px;
   min-width: 0;
   min-height: 360px;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-strong); /* enquanto o mapa carrega */
+}
+
+.location__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
 }
 
 .location__info {
@@ -554,20 +1199,74 @@
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: var(--space-4);
+  gap: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
 }
 
 .gallery__item {
-  min-height: 220px;
+  min-height: 280px;
+  border-radius: 0;
+}
+
+.gallery__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ---------- Dúvidas ---------- */
+/* Acordeão "bouncy" (ref. BeUI Bouncy Accordion): fechados, os itens formam um
+   bloco só; o item aberto se descola dos vizinhos (respiro em cima e embaixo),
+   arredonda os cantos, e os vizinhos arredondam os cantos que ficam soltos.
+   Os estados são CSS puro (:has); faq.js só anima a altura da resposta. */
 .faq {
-  border-top: 1px solid var(--color-line);
+  --faq-radius: 24px;
+  display: flex;
+  flex-direction: column;
 }
 
 .faq__item {
-  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  background: var(--color-bg);
+  transition:
+    margin var(--duration-bounce) var(--ease-bounce),
+    border-radius var(--duration-bounce) var(--ease-bounce);
+}
+
+.faq__item:first-child {
+  border-start-start-radius: var(--faq-radius);
+  border-start-end-radius: var(--faq-radius);
+}
+
+.faq__item:last-child {
+  border-end-start-radius: var(--faq-radius);
+  border-end-end-radius: var(--faq-radius);
+}
+
+/* Aberto (durante o fechamento animado, .is-closing já volta ao bloco) */
+.faq__item[open]:not(.is-closing) {
+  margin-block: 12px;
+  border-radius: var(--faq-radius);
+}
+
+.faq__item[open]:not(.is-closing):first-child {
+  margin-top: 0;
+}
+
+.faq__item[open]:not(.is-closing):last-child {
+  margin-bottom: 0;
+}
+
+/* Vizinho de cima e de baixo do item aberto */
+.faq__item:has(+ .faq__item[open]:not(.is-closing)) {
+  border-end-start-radius: var(--faq-radius);
+  border-end-end-radius: var(--faq-radius);
+}
+
+.faq__item[open]:not(.is-closing) + .faq__item {
+  border-start-start-radius: var(--faq-radius);
+  border-start-end-radius: var(--faq-radius);
 }
 
 .faq__question {
@@ -576,8 +1275,8 @@
   justify-content: space-between;
   gap: var(--space-4);
   min-height: 44px;
-  padding-block: 22px;
-  font-size: 1.125rem;
+  padding: 20px 24px;
+  font-size: 1.0625rem;
   font-weight: 600;
   list-style: none;
   cursor: pointer;
@@ -587,7 +1286,7 @@
   display: none;
 }
 
-/* Ícone + / − desenhado em CSS */
+/* Ícone + / − desenhado em CSS; a barra vertical gira e some com mola */
 .faq__question::after {
   content: '';
   flex: none;
@@ -596,71 +1295,88 @@
   background:
     linear-gradient(currentColor, currentColor) center / 16px 2px no-repeat,
     linear-gradient(currentColor, currentColor) center / 2px 16px no-repeat;
-  transition: background-size 200ms var(--ease-standard);
+  color: var(--color-accent);
+  transition:
+    background-size 250ms var(--ease-standard),
+    rotate var(--duration-bounce) var(--ease-bounce);
 }
 
-.faq__item[open] .faq__question::after {
+.faq__item[open]:not(.is-closing) .faq__question::after {
+  rotate: 180deg;
   background-size:
     16px 2px,
     2px 0;
 }
 
 .faq__answer {
-  padding-bottom: 22px;
+  overflow: hidden;
 }
 
 .faq__answer p {
   max-width: 68ch;
+  padding: 0 24px 22px;
   line-height: 1.6;
   color: var(--color-ink-soft);
 }
 
-/* ---------- Fechamento (pico) ---------- */
-.closing__inner {
+/* ---------- Fechamento (pico) ----------
+   Duas colunas: o retrato fica parado num arco (sticky) enquanto o texto sobe.
+   Nada prende a rolagem; só a coluna do retrato acompanha a tela. */
+.closing__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-16);
+  align-items: start;
+  padding-block: 7rem;
+}
+
+.closing__visual {
+  position: sticky;
+  top: calc(var(--header-offset) + var(--space-6));
+}
+
+.closing__arch {
+  position: relative;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  overflow: clip;
+  border-radius: 999px 999px var(--radius-xs) var(--radius-xs);
+  background: var(--color-surface-strong);
+}
+
+/* O recorte fica dentro do arco, apoiado na base */
+.closing__portrait {
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: 0;
+  width: auto;
+  max-width: none;
+  height: 94%;
+  translate: -50% 0;
+}
+
+.closing__content {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-8);
-  max-width: 808px;
-  padding-block: 6rem;
-  text-align: center;
-}
-
-.closing__heart {
-  position: relative;
-  border-radius: 50%;
-}
-
-.closing__heart::after {
-  content: '';
-  position: absolute;
-  inset: -12px;
-  border: 2px solid var(--color-primary);
-  border-radius: 50%;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.closing__portrait {
-  width: 160px;
-  height: 160px;
-  padding: 0;
-  border-radius: 50%;
-  font-size: var(--text-xs);
+  gap: var(--space-10);
+  padding-top: var(--space-12);
 }
 
 .closing__quote {
-  font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+  font-size: clamp(2rem, 2.6vw + 1rem, 3rem);
   font-style: italic;
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 .closing__body {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--space-5);
+  max-width: 54ch;
   font-size: 1.125rem;
   line-height: 1.75;
   color: var(--color-ink-soft);
@@ -669,7 +1385,7 @@
 .closing__signature {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
 }
 
@@ -686,11 +1402,19 @@
   font-weight: 600;
 }
 
+.closing__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
 .closing__rule {
   display: block;
   width: 48px;
   height: 1px;
-  background: #c4c4c4;
+  background: var(--color-accent);
+  transform-origin: left center;
 }
 
 .closing__invite {
@@ -698,10 +1422,42 @@
   color: var(--color-ink-soft);
 }
 
+/* Celular e tablet: uma coluna, centralizada, retrato menor e sem sticky */
+@media (max-width: 899px) {
+  .closing__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+    padding-block: 5rem;
+    text-align: center;
+  }
+
+  .closing__visual {
+    position: static;
+  }
+
+  .closing__arch {
+    max-width: 260px;
+  }
+
+  .closing__content {
+    align-items: center;
+    padding-top: 0;
+  }
+
+  .closing__signature,
+  .closing__cta {
+    align-items: center;
+  }
+
+  .closing__rule {
+    transform-origin: center;
+  }
+}
+
 /* ---------- Rodapé ---------- */
 .site-footer {
-  background: var(--color-darker);
-  color: var(--color-ink-on-darker);
+  background: var(--color-footer-bg);
+  color: var(--color-ink-on-footer-soft);
 }
 
 .site-footer__inner {
@@ -733,7 +1489,7 @@
 }
 
 .brand--dark .brand__name {
-  color: var(--color-ink-on-dark);
+  color: var(--color-ink-on-footer);
 }
 
 .site-footer__col {
@@ -751,12 +1507,13 @@
 }
 
 .site-footer__col a {
+  width: fit-content; /* o sublinhado acompanha o texto, não a coluna */
   text-decoration: none;
 }
 
 @media (hover: hover) {
   .site-footer a:hover {
-    color: var(--color-ink-on-dark);
+    color: var(--color-ink-on-footer);
   }
 }
 
@@ -765,7 +1522,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-ink-on-dark);
+  color: var(--color-ink-on-footer);
 }
 
 .site-footer__legal {
@@ -775,10 +1532,10 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding-top: var(--space-6);
-  border-top: 1px solid var(--color-dark-line);
+  border-top: 1px solid var(--color-footer-line);
   font-size: var(--text-xs);
   line-height: 1.6;
-  color: var(--color-ink-on-darker-muted);
+  color: var(--color-ink-on-footer-muted);
 }
 
 .site-footer__links {
@@ -789,7 +1546,7 @@
 }
 
 .site-footer__top {
-  color: var(--color-ink-on-dark);
+  color: var(--color-ink-on-footer);
   font-weight: 600;
   text-decoration: none;
 }
@@ -811,7 +1568,7 @@
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  box-shadow: var(--shadow-fab);
   opacity: 0;
   visibility: hidden;
 }
@@ -825,6 +1582,31 @@
   .fab:hover {
     color: var(--color-on-primary);
   }
+}
+
+/* Anel de progresso da rolagem em volta do botão */
+.fab__progress {
+  position: absolute;
+  inset-inline-start: -5px;
+  top: -5px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fab__progress rect {
+  fill: none;
+  stroke-width: 2;
+}
+
+.fab__progress-track {
+  stroke: var(--color-line);
+}
+
+.fab__progress-bar {
+  stroke: var(--color-primary);
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  stroke-linecap: round;
 }
 
 .fab::after {

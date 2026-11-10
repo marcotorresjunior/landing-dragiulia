@@ -7,12 +7,15 @@
 
   const ORDER = [
     'initHeader',
+    'initMenu',
     'initReveal',
     'initScrollScenes',
     'initFormatToggle',
+    'initChatSteps',
     'initCarousel',
     'initBookingForm',
     'initFaq',
+    'initTint',
     'initClosing',
     'initFab',
     'initCopyButtons',

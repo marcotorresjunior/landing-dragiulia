@@ -42,15 +42,18 @@ Também dá para abrir o `index.html` direto, com duplo clique: os scripts são 
 │   │   ├── config.js        # Número de WhatsApp, saudação, agenda presencial, compasso
 │   │   ├── utils/dom.js     # Utilitários (seletores, rAF, listas em pt-BR)
 │   │   └── modules/         # Um arquivo por comportamento
-│   │       ├── header.js         # Sombra ao rolar e item ativo no menu
+│   │       ├── header.js         # Cabeçalho que vira pílula, destaque no menu
+│   │       ├── menu.js           # Menu em gaveta (celular/tablet)
 │   │       ├── reveal.js         # Entrada dos blocos ao aparecer na tela
 │   │       ├── scroll-scenes.js  # Profundidade do hero e linha dos passos
 │   │       ├── format-toggle.js  # Presencial / Online em "Como funciona"
 │   │       ├── carousel.js       # Avaliações
 │   │       ├── booking-form.js   # Formulário que monta a mensagem do WhatsApp
 │   │       ├── faq.js            # Acordeão exclusivo (fallback do <details name>)
-│   │       ├── closing.js        # Pico da página: batida a 60 bpm e frase
-│   │       ├── fab.js            # Botão flutuante do WhatsApp
+│   │       ├── chat-steps.js     # Passo a passo como conversa de WhatsApp
+│   │       ├── closing.js        # Pico da página: frase e blocos ligados à rolagem
+│   │       ├── fab.js            # Botão flutuante do WhatsApp e anel de progresso
+│   │       ├── tint.js           # Fundo que muda de cor no agendamento
 │   │       └── copy-address.js   # Copiar endereço
 │   └── img/                 # Fotos e marca (ver assets/img/README.md)
 └── docs/
@@ -64,6 +67,24 @@ Também dá para abrir o `index.html` direto, com duplo clique: os scripts são 
 - **JavaScript:** um arquivo por comportamento, cada um isolado numa IIFE e registrado em `window.DraGiulia.modules`. A ordem de carregamento fica no `index.html` (`defer` preserva a ordem). Ligado ao HTML por atributos `data-*` (nunca por classes de estilo). Cada módulo verifica se seus elementos existem e falha de forma isolada.
 - **Aprimoramento progressivo:** sem JavaScript, todo o conteúdo aparece e os links do WhatsApp funcionam. Os estados ocultos das animações só existem quando o JS adiciona `.has-motion` ao `<html>`.
 - **Formatação:** `npm run format` (Prettier). Validação de HTML: `npm run lint:html`.
+
+## Identidade visual
+
+As cores ficam em `assets/css/tokens.css`, em três camadas:
+
+1. **Paleta da marca** (`--brand-*`): os cinco tons entregues pela designer.
+2. **Rampas** (`--neutral-*`, `--terracota-*`): neutros quase brancos e de croma baixo (matiz 70°) e terracota (matiz 45°) só para a ação principal, seguindo as referências (On, Loja Três): a cor fica por conta das fotos. Geradas em OKLCH para manter o matiz estável.
+3. **Papéis** (`--color-*`): o que os componentes usam (fundo, texto, borda, ação...). Componentes nunca usam as camadas 1 e 2 direto.
+
+| Cor da marca  | Hex (aprox.) | Uso                                                                              |
+| ------------- | ------------ | -------------------------------------------------------------------------------- |
+| Terracota     | `#914014`    | Ação principal, selecionados, destaques. Versão profunda na seção de agendamento |
+| Pérola        | `#E7E4DB`    | Seções alternadas (base da rampa neutra)                                         |
+| Bege rose     | `#DACEBE`    | Superfícies de destaque, placeholders                                            |
+| Verde claro   | `#878F79`    | Detalhe decorativo (plano atrás da foto no hero)                                 |
+| Azul golfinho | `#73848B`    | Reservado para fotos e ilustrações (fora da interface)                           |
+
+Os hex foram lidos da imagem da paleta e podem variar alguns pontos. Confirmar os valores oficiais com a designer.
 
 ## Acessibilidade
 
@@ -92,7 +113,9 @@ Cada `git push` na branch principal publica de novo automaticamente.
 - [ ] Decidir se publica o valor da consulta e o que está incluso.
 - [ ] Como funciona a consulta online (plataforma, receita digital).
 - [ ] Avaliações reais do Google (só iniciais) e links "Ver todas" / "Avaliar".
-- [ ] Fotos, logo, cores e fontes. Trocar os placeholders e os tokens.
+- [x] Cores da identidade visual.
+- [ ] Fotos, logo e fontes. Trocar os placeholders.
+- [ ] Logo: a versão da identidade traz "Cardiologia e Clínica Médica" sob o nome. Sem RQE, isso não pode ser usado (CFM 2.336/2023). Pedir uma versão sem esse descritor ou com "Pós-graduada em Cardiologia · NÃO ESPECIALISTA".
 - [ ] Assinatura manuscrita digitalizada.
 - [ ] Política de privacidade e termos de uso.
 

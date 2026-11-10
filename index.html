@@ -10,7 +10,7 @@
     />
     <!-- Pré-lançamento: remover quando o conteúdo final estiver aprovado (ver README > Antes de publicar). -->
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#fcf6f0" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
     />
 
     <link rel="stylesheet" href="assets/css/tokens.css" />
@@ -40,13 +40,16 @@
     <script defer src="assets/js/modules/header.js"></script>
     <script defer src="assets/js/modules/reveal.js"></script>
     <script defer src="assets/js/modules/scroll-scenes.js"></script>
+    <script defer src="assets/js/modules/chat-steps.js"></script>
     <script defer src="assets/js/modules/format-toggle.js"></script>
     <script defer src="assets/js/modules/carousel.js"></script>
     <script defer src="assets/js/modules/booking-form.js"></script>
     <script defer src="assets/js/modules/faq.js"></script>
     <script defer src="assets/js/modules/closing.js"></script>
+    <script defer src="assets/js/modules/tint.js"></script>
     <script defer src="assets/js/modules/fab.js"></script>
     <script defer src="assets/js/modules/copy-address.js"></script>
+    <script defer src="assets/js/modules/menu.js"></script>
     <script defer src="assets/js/main.js"></script>
   </head>
   <body>
@@ -63,16 +66,70 @@
           </span>
         </a>
 
-        <nav class="site-nav" aria-label="Menu principal">
+        <nav class="site-nav" aria-label="Menu principal" data-nav>
+          <span class="site-nav__hover" aria-hidden="true"></span>
+          <a class="site-nav__link" href="#atendimentos" data-nav-link>Serviços</a>
           <a class="site-nav__link" href="#sobre" data-nav-link>Sobre</a>
-          <a class="site-nav__link" href="#atendimentos" data-nav-link>Atendimentos</a>
-          <a class="site-nav__link" href="#como-funciona" data-nav-link>Como funciona</a>
+          <a class="site-nav__link" href="#como-funciona" data-nav-link>Atendimento</a>
           <a class="site-nav__link" href="#consultorio" data-nav-link>Localização</a>
           <a class="site-nav__link" href="#duvidas" data-nav-link>Dúvidas</a>
         </nav>
 
         <a
-          class="btn btn--outline btn--sm"
+          class="btn btn--outline btn--sm site-header__cta"
+          href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta."
+          target="_blank"
+          rel="noopener"
+        >
+          Agendar pelo WhatsApp
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-controls="menu-drawer"
+          aria-expanded="false"
+          data-menu-open
+        >
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span class="visually-hidden">Abrir menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Menu em gaveta (telas até 1040px) -->
+    <dialog class="drawer" id="menu-drawer" aria-labelledby="menu-title" data-menu>
+      <div class="drawer__panel">
+        <h2 class="visually-hidden" id="menu-title">Menu</h2>
+        <div class="drawer__head">
+          <span class="brand__name">Dra.&nbsp;Giulia Montano</span>
+          <button class="menu-toggle drawer__close" type="button" data-menu-close>
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+              <path
+                d="M5 5l12 12M17 5L5 17"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span class="visually-hidden">Fechar menu</span>
+          </button>
+        </div>
+
+        <nav class="drawer__nav" aria-label="Menu principal (celular)">
+          <a class="drawer__link" href="#atendimentos">Serviços</a>
+          <a class="drawer__link" href="#sobre">Sobre</a>
+          <a class="drawer__link" href="#como-funciona">Atendimento</a>
+          <a class="drawer__link" href="#avaliacoes">Avaliações</a>
+          <a class="drawer__link" href="#contato">Agendar consulta</a>
+          <a class="drawer__link" href="#consultorio">Localização</a>
+          <a class="drawer__link" href="#duvidas">Dúvidas</a>
+        </nav>
+
+        <a
+          class="btn drawer__cta"
           href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta."
           target="_blank"
           rel="noopener"
@@ -80,19 +137,53 @@
           Agendar pelo WhatsApp
         </a>
       </div>
-    </header>
+    </dialog>
 
     <main id="conteudo">
       <!-- ===================== Hero ===================== -->
       <section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
-        <div class="container hero__inner">
-          <div class="hero__text" data-hero-text>
+        <div class="container hero__stage">
+          <!-- Retrato recortado (PNG sem fundo, exportado em WebP), centralizado e se dissolvendo no fundo -->
+          <!-- Marca decorativa original: coração em traço contínuo com linha de batimento -->
+          <svg class="hero__mark" viewBox="0 0 600 520" aria-hidden="true" focusable="false">
+            <path
+              class="hero__mark-heart"
+              pathLength="100"
+              d="M300 440C210 370 120 300 120 200c0-65 50-110 105-110 37 0 65 22 75 50 10-28 38-50 75-50 55 0 105 45 105 110 0 100-90 170-180 240Z"
+            />
+            <path class="hero__mark-pulse" pathLength="100" d="M0 262h70l22-40 26 84 20-62 12 18h450" />
+          </svg>
+
+          <div class="hero__figure">
+            <img
+              class="hero__photo"
+              src="assets/img/img-dragiulia-6.webp"
+              width="786"
+              height="760"
+              alt="Dra. Giulia Montano sorrindo, de frente, com as mãos juntas"
+              fetchpriority="high"
+              data-reveal
+            />
+          </div>
+
+          <div class="hero__intro">
+            <p class="hero__status" data-reveal>
+              <span class="hero__status-dot" aria-hidden="true"></span>
+              Presencial no Rio de Janeiro · online para todo o Brasil
+            </p>
             <h1 class="hero__title" id="hero-title" data-reveal>
-              Cuidar do seu coração com escuta, proximidade e medicina atualizada.
+              <span class="hero__line">Cuidar do seu coração</span>
+              <span class="hero__line title-light">com escuta,</span>
+              <span class="hero__line title-light">proximidade</span>
+              <span class="hero__line title-light">e medicina</span>
+              <span class="hero__line title-light">atualizada.</span>
             </h1>
+          </div>
+
+          <div class="hero__aside">
             <p class="hero__lead" data-reveal>
-              Consultas presenciais no Rio de Janeiro e online para todo o Brasil. Atendimento a partir dos 16
-              anos.
+              Consultas de 30 a 45 minutos, a partir dos 16 anos, com recibo para reembolso do plano e Imposto
+              de Renda.
             </p>
             <div class="button-row" data-reveal>
               <a
@@ -104,7 +195,7 @@
                 Agendar presencial
               </a>
               <a
-                class="btn"
+                class="btn btn--outline"
                 href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20online."
                 target="_blank"
                 rel="noopener"
@@ -112,41 +203,398 @@
                 Agendar online
               </a>
             </div>
-            <ul class="badge-list" data-reveal>
-              <li class="badge">Presencial · Rio de Janeiro</li>
-              <li class="badge">Online · todo o Brasil</li>
-              <li class="badge">Recibo para reembolso e IR</li>
-              <li class="badge badge--pending">[Receita digital válida em todo o Brasil (confirmar)]</li>
-            </ul>
             <p class="hero__credential" data-reveal>
-              Dra.&nbsp;Giulia Montano · CRM-RJ [número] · Pós-graduada em Cardiologia pelo Hospital Israelita
-              Albert Einstein · NÃO ESPECIALISTA
+              Pós-graduada em Cardiologia pelo Hospital Israelita Albert Einstein · NÃO ESPECIALISTA
             </p>
           </div>
+        </div>
+      </section>
 
-          <div class="hero__art" data-reveal>
-            <div class="hero__plane" aria-hidden="true"></div>
-            <div class="placeholder hero__portrait">
-              Foto profissional da Dra.&nbsp;Giulia
-              <br />
-              (recorte do retrato, fundo limpo)
-            </div>
-            <div class="hero__card">
-              <span class="hero__card-title">Escuta sem pressa</span>
-              <span class="hero__card-text">Consultas de 30 a 45 minutos</span>
-            </div>
+      <!-- ===================== Faixa corrida (transição) ===================== -->
+      <section class="marquee" aria-label="Destaques do atendimento" data-marquee>
+        <div class="marquee__track">
+          <ul class="marquee__group">
+            <li class="marquee__item">
+              Presencial no Rio de Janeiro
+              <svg
+                class="marquee__sep"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </li>
+            <li class="marquee__item">
+              Online para todo o Brasil
+              <svg
+                class="marquee__sep"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </li>
+            <li class="marquee__item">
+              Consultas de 30 a 45 minutos
+              <svg
+                class="marquee__sep"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </li>
+            <li class="marquee__item">
+              Recibo para reembolso e IR
+              <svg
+                class="marquee__sep"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </li>
+            <li class="marquee__item">
+              A partir dos 16 anos
+              <svg
+                class="marquee__sep"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </li>
+            <li class="marquee__item">
+              Escuta sem pressa
+              <svg
+                class="marquee__sep"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </li>
+          </ul>
+          <ul class="marquee__group" aria-hidden="true">
+            <li class="marquee__item">
+              Presencial no Rio de Janeiro
+              <svg
+                class="marquee__sep"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </li>
+            <li class="marquee__item">
+              Online para todo o Brasil
+              <svg
+                class="marquee__sep"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </li>
+            <li class="marquee__item">
+              Consultas de 30 a 45 minutos
+              <svg
+                class="marquee__sep"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </li>
+            <li class="marquee__item">
+              Recibo para reembolso e IR
+              <svg
+                class="marquee__sep"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </li>
+            <li class="marquee__item">
+              A partir dos 16 anos
+              <svg
+                class="marquee__sep"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </li>
+            <li class="marquee__item">
+              Escuta sem pressa
+              <svg
+                class="marquee__sep"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              </svg>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== Atendimentos ===================== -->
+      <section class="section section--muted" id="atendimentos" aria-labelledby="atendimentos-title">
+        <div class="container stack-xl">
+          <header class="section-head" data-reveal>
+            <h2 class="section-title" id="atendimentos-title">
+              Serviços
+              <span class="title-light">e consultas</span>
+            </h2>
+            <p class="text-lead">Consultas presenciais ou online, com tempo para ouvir e explicar.</p>
+          </header>
+
+          <div class="service-grid" data-reveal-group>
+            <a
+              class="service-card"
+              href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Gostaria%20de%20agendar%20uma%20consulta%20cl%C3%ADnica."
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="service-card__icon" aria-hidden="true">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  />
+                  <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" />
+                </svg>
+              </span>
+              <h3 class="service-card__title">Consulta clínica com foco cardiovascular</h3>
+              <p class="service-card__text">
+                Avaliação completa, presencial ou online, com orientação clara sobre os próximos passos.
+              </p>
+              <span class="service-card__cta">
+                Agendar
+                <span class="service-card__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a
+              class="service-card"
+              href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20risco%20cir%C3%BArgico."
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="service-card__icon" aria-hidden="true">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                  <path d="m9 14 2 2 4-4" />
+                </svg>
+              </span>
+              <h3 class="service-card__title">Avaliação de risco cirúrgico</h3>
+              <p class="service-card__text">
+                Avaliação antes de uma cirurgia, com o parecer para o seu cirurgião.
+              </p>
+              <span class="service-card__cta">
+                Agendar
+                <span class="service-card__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a
+              class="service-card"
+              href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Preciso%20de%20um%20atestado%20de%20aptid%C3%A3o%20f%C3%ADsica."
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="service-card__icon" aria-hidden="true">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <path d="M6.5 5.5v13M17.5 5.5v13M3 8.5v7M21 8.5v7M6.5 12h11" />
+                </svg>
+              </span>
+              <h3 class="service-card__title">Atestado de aptidão física</h3>
+              <p class="service-card__text">Para academia, esporte ou trabalho.</p>
+              <span class="service-card__cta">
+                Agendar
+                <span class="service-card__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a
+              class="service-card"
+              href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Gostaria%20de%20saber%20sobre%20acompanhamento%20cont%C3%ADnuo."
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="service-card__icon" aria-hidden="true">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <rect width="18" height="16" x="3" y="5" rx="2" />
+                  <path d="M8 3v4M16 3v4M3 10h18" />
+                  <path d="m9 15.5 2 2 4-4" />
+                </svg>
+              </span>
+              <h3 class="service-card__title">Acompanhamento contínuo</h3>
+              <p class="service-card__text">
+                Consultas periódicas para quem precisa de cuidado ao longo do tempo.
+              </p>
+              <span class="service-card__cta">
+                Agendar
+                <span class="service-card__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
           </div>
         </div>
       </section>
 
       <!-- ===================== Sobre ===================== -->
-      <section class="section about" id="sobre" aria-labelledby="sobre-title">
+      <section class="section section--muted about" id="sobre" aria-labelledby="sobre-title">
         <div class="container about__inner">
-          <div class="placeholder about__photo" data-reveal>
-            Foto 2: Dra.&nbsp;Giulia atendendo / no consultório
-          </div>
+          <img
+            class="about__photo"
+            src="assets/img/img-dragiulia-1.webp"
+            width="854"
+            height="1280"
+            alt="Dra. Giulia Montano sorrindo, sentada, com a mão apoiada no rosto"
+            loading="lazy"
+            decoding="async"
+            data-reveal
+          />
           <div class="about__text" data-reveal>
-            <h2 class="section-title" id="sobre-title">Medicina com escuta, afeto e técnica atualizada</h2>
+            <h2 class="section-title" id="sobre-title">
+              Medicina com escuta,
+              <span class="title-light">afeto e técnica atualizada</span>
+            </h2>
             <p class="text-lead">
               Atendo com escuta ativa e proximidade. Acredito numa medicina de fácil acesso, com afeto e
               atualizada, usando as técnicas adequadas para cada pessoa.
@@ -166,86 +614,19 @@
         </div>
       </section>
 
-      <!-- ===================== Atendimentos ===================== -->
-      <section class="section section--muted" id="atendimentos" aria-labelledby="atendimentos-title">
-        <div class="container stack-xl">
-          <header class="section-head" data-reveal>
-            <h2 class="section-title" id="atendimentos-title">Como posso te ajudar?</h2>
-            <p class="text-lead">Consultas presenciais ou online, com tempo para ouvir e explicar.</p>
-          </header>
-
-          <div class="service-grid" data-reveal-group>
-            <a
-              class="service-card"
-              href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Gostaria%20de%20agendar%20uma%20consulta%20cl%C3%ADnica."
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="placeholder placeholder--icon" aria-hidden="true">ícone</span>
-              <h3 class="service-card__title">Consulta clínica com foco cardiovascular</h3>
-              <p class="service-card__text">
-                Avaliação completa, presencial ou online, com orientação clara sobre os próximos passos.
-              </p>
-              <span class="service-card__cta">
-                Agendar
-                <span class="service-card__arrow" aria-hidden="true">→</span>
-              </span>
-            </a>
-            <a
-              class="service-card"
-              href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20risco%20cir%C3%BArgico."
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="placeholder placeholder--icon" aria-hidden="true">ícone</span>
-              <h3 class="service-card__title">Avaliação de risco cirúrgico</h3>
-              <p class="service-card__text">
-                Avaliação antes de uma cirurgia, com o parecer para o seu cirurgião.
-              </p>
-              <span class="service-card__cta">
-                Agendar
-                <span class="service-card__arrow" aria-hidden="true">→</span>
-              </span>
-            </a>
-            <a
-              class="service-card"
-              href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Preciso%20de%20um%20atestado%20de%20aptid%C3%A3o%20f%C3%ADsica."
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="placeholder placeholder--icon" aria-hidden="true">ícone</span>
-              <h3 class="service-card__title">Atestado de aptidão física</h3>
-              <p class="service-card__text">Para academia, esporte ou trabalho.</p>
-              <span class="service-card__cta">
-                Agendar
-                <span class="service-card__arrow" aria-hidden="true">→</span>
-              </span>
-            </a>
-            <a
-              class="service-card"
-              href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Gostaria%20de%20saber%20sobre%20acompanhamento%20cont%C3%ADnuo."
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="placeholder placeholder--icon" aria-hidden="true">ícone</span>
-              <h3 class="service-card__title">Acompanhamento contínuo</h3>
-              <p class="service-card__text">
-                Consultas periódicas para quem precisa de cuidado ao longo do tempo.
-              </p>
-              <span class="service-card__cta">
-                Agendar
-                <span class="service-card__arrow" aria-hidden="true">→</span>
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
-
       <!-- ===================== Como funciona ===================== -->
-      <section class="section" id="como-funciona" aria-labelledby="como-title">
+      <section
+        class="section"
+        id="como-funciona"
+        aria-labelledby="como-title"
+        data-format-current="presencial"
+      >
         <div class="container stack-lg">
           <header class="section-head" data-reveal>
-            <h2 class="section-title" id="como-title">Presencial ou online: você escolhe</h2>
+            <h2 class="section-title" id="como-title">
+              Presencial ou online:
+              <span class="title-light">você escolhe</span>
+            </h2>
           </header>
 
           <div class="format" data-reveal data-format-toggle>
@@ -292,28 +673,311 @@
             </div>
           </div>
 
-          <div class="steps" data-reveal data-steps>
-            <span class="steps__line" aria-hidden="true"><span class="steps__fill"></span></span>
-            <ol class="steps__list">
-              <li class="step">
-                <span class="step__dot" aria-hidden="true">1</span>
-                <h3 class="step__title">Agende pelo WhatsApp</h3>
-                <p class="step__text">Conte rapidamente o motivo da consulta.</p>
+          <div class="chat-steps" data-chat-steps>
+            <div class="chat-steps__visual">
+              <figure class="phone">
+                <div class="phone__screen">
+                  <div class="phone__head">
+                    <img
+                      class="phone__avatar"
+                      src="assets/img/img-dragiulia-1.webp"
+                      width="854"
+                      height="1280"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="phone__contact">
+                      <span class="phone__name">Dra.&nbsp;Giulia Montano</span>
+                      <span class="phone__status">online</span>
+                    </span>
+                  </div>
+                  <ol class="chat">
+                    <li class="chat__day">Hoje</li>
+                    <li class="msg msg--out" data-step-msg="0">
+                      <div class="msg__inner">
+                        <p class="msg__bubble">
+                          <span class="visually-hidden">Você:</span>
+                          Olá, Dra. Giulia! Vim pelo site e gostaria de agendar uma consulta.
+                          <span class="msg__meta" aria-hidden="true">
+                            09:12
+                            <svg
+                              class="msg__ticks"
+                              width="16"
+                              height="10"
+                              viewBox="0 0 16 10"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path d="m1 5.5 3 3L10.5 1.5M7 8.5l7-7" />
+                            </svg>
+                          </span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="msg msg--out" data-step-msg="0">
+                      <div class="msg__inner">
+                        <p class="msg__bubble">
+                          <span class="visually-hidden">Você:</span>
+                          Queria fazer um check-up do coração.
+                          <span class="msg__meta" aria-hidden="true">
+                            09:12
+                            <svg
+                              class="msg__ticks"
+                              width="16"
+                              height="10"
+                              viewBox="0 0 16 10"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path d="m1 5.5 3 3L10.5 1.5M7 8.5l7-7" />
+                            </svg>
+                          </span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="msg msg--in" data-step-msg="1">
+                      <div class="msg__inner">
+                        <p class="msg__bubble">
+                          <span class="visually-hidden">Dra. Giulia:</span>
+                          Olá! Que bom falar com você. Prefere consulta presencial ou online?
+                          <span class="msg__meta" aria-hidden="true">09:15</span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="msg msg--out" data-step-msg="1">
+                      <div class="msg__inner">
+                        <p class="msg__bubble">
+                          <span class="visually-hidden">Você:</span>
+                          <span data-variant="presencial">Presencial, por favor.</span>
+                          <span data-variant="online">Online, por favor.</span>
+                          <span class="msg__meta" aria-hidden="true">
+                            09:16
+                            <svg
+                              class="msg__ticks"
+                              width="16"
+                              height="10"
+                              viewBox="0 0 16 10"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path d="m1 5.5 3 3L10.5 1.5M7 8.5l7-7" />
+                            </svg>
+                          </span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="msg msg--in" data-step-msg="1">
+                      <div class="msg__inner">
+                        <p class="msg__bubble">
+                          <span class="visually-hidden">Dra. Giulia:</span>
+                          <span data-variant="presencial">
+                            Tenho terça de manhã, no Top Commerce. Pode ser?
+                          </span>
+                          <span data-variant="online">Tenho horário nesta semana, por vídeo. Pode ser?</span>
+                          <span class="msg__meta" aria-hidden="true">09:16</span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="msg msg--out" data-step-msg="1">
+                      <div class="msg__inner">
+                        <p class="msg__bubble">
+                          <span class="visually-hidden">Você:</span>
+                          Pode sim!
+                          <span class="msg__meta" aria-hidden="true">
+                            09:17
+                            <svg
+                              class="msg__ticks"
+                              width="16"
+                              height="10"
+                              viewBox="0 0 16 10"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path d="m1 5.5 3 3L10.5 1.5M7 8.5l7-7" />
+                            </svg>
+                          </span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="msg msg--in" data-step-msg="2">
+                      <div class="msg__inner">
+                        <p class="msg__bubble">
+                          <span class="visually-hidden">Dra. Giulia:</span>
+                          <span data-variant="presencial">
+                            Consulta confirmada ✓ Se tiver exames recentes, traga para conversarmos.
+                          </span>
+                          <span data-variant="online">
+                            Consulta confirmada ✓ Envio o link no dia. Se tiver exames recentes, deixe à mão.
+                          </span>
+                          <span class="msg__meta" aria-hidden="true">09:18</span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="msg msg--out" data-step-msg="2">
+                      <div class="msg__inner">
+                        <p class="msg__bubble">
+                          <span class="visually-hidden">Você:</span>
+                          Adorei a consulta, doutora!
+                          <span class="msg__emoji">😍</span>
+                          <span class="msg__meta" aria-hidden="true">
+                            10:02
+                            <svg
+                              class="msg__ticks"
+                              width="16"
+                              height="10"
+                              viewBox="0 0 16 10"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path d="m1 5.5 3 3L10.5 1.5M7 8.5l7-7" />
+                            </svg>
+                          </span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="msg msg--in" data-step-msg="3">
+                      <div class="msg__inner">
+                        <p class="msg__bubble">
+                          <span class="visually-hidden">Dra. Giulia:</span>
+                          Que bom! Segue o recibo para o reembolso do seu plano.
+                          <span class="msg__meta" aria-hidden="true">10:05</span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="msg msg--in" data-step-msg="3">
+                      <div class="msg__inner">
+                        <p class="msg__bubble">
+                          <span class="visually-hidden">Dra. Giulia:</span>
+                          <span class="msg__file" aria-hidden="true">
+                            <svg
+                              width="18"
+                              height="18"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              focusable="false"
+                            >
+                              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                              <path d="M14 3v5h5M9 13h6M9 17h4" />
+                            </svg>
+                          </span>
+                          <span class="msg__file-name">Recibo da consulta.pdf</span>
+                          <span class="msg__meta" aria-hidden="true">10:05</span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="msg msg--out" data-step-msg="3">
+                      <div class="msg__inner">
+                        <p class="msg__bubble">
+                          <span class="visually-hidden">Você:</span>
+                          Obrigada!
+                          <span class="msg__meta" aria-hidden="true">
+                            10:07
+                            <svg
+                              class="msg__ticks"
+                              width="16"
+                              height="10"
+                              viewBox="0 0 16 10"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path d="m1 5.5 3 3L10.5 1.5M7 8.5l7-7" />
+                            </svg>
+                          </span>
+                        </p>
+                      </div>
+                    </li>
+                  </ol>
+                  <div class="phone__input" aria-hidden="true">
+                    <span class="phone__field">Mensagem</span>
+                    <span class="phone__send">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        focusable="false"
+                      >
+                        <path d="M4 12 20 4l-4 16-4-7z" />
+                        <path d="m12 13 8-9" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+                <figcaption class="visually-hidden">
+                  Exemplo de conversa: do primeiro contato ao recibo.
+                </figcaption>
+              </figure>
+            </div>
+
+            <ol class="chat-steps__list">
+              <li class="chat-step" data-chat-step>
+                <span class="chat-step__dot" aria-hidden="true">1</span>
+                <div class="chat-step__body">
+                  <h3 class="chat-step__title">Agende pelo WhatsApp</h3>
+                  <p class="chat-step__text">Conte rapidamente o motivo da consulta.</p>
+                </div>
               </li>
-              <li class="step">
-                <span class="step__dot" aria-hidden="true">2</span>
-                <h3 class="step__title">Escolha o formato</h3>
-                <p class="step__text">Presencial ou online, no melhor horário.</p>
+              <li class="chat-step" data-chat-step>
+                <span class="chat-step__dot" aria-hidden="true">2</span>
+                <div class="chat-step__body">
+                  <h3 class="chat-step__title">Escolha o formato</h3>
+                  <p class="chat-step__text">Presencial ou online, no melhor horário.</p>
+                </div>
               </li>
-              <li class="step">
-                <span class="step__dot" aria-hidden="true">3</span>
-                <h3 class="step__title">Faça a consulta</h3>
-                <p class="step__text">De 30 a 45 minutos, com tempo para suas dúvidas.</p>
+              <li class="chat-step" data-chat-step>
+                <span class="chat-step__dot" aria-hidden="true">3</span>
+                <div class="chat-step__body">
+                  <h3 class="chat-step__title">Faça a consulta</h3>
+                  <p class="chat-step__text">De 30 a 45 minutos, com tempo para suas dúvidas.</p>
+                </div>
               </li>
-              <li class="step">
-                <span class="step__dot" aria-hidden="true">4</span>
-                <h3 class="step__title">Use o recibo</h3>
-                <p class="step__text">Para pedir reembolso ao seu plano e declarar no Imposto de Renda.</p>
+              <li class="chat-step" data-chat-step>
+                <span class="chat-step__dot" aria-hidden="true">4</span>
+                <div class="chat-step__body">
+                  <h3 class="chat-step__title">Use o recibo</h3>
+                  <p class="chat-step__text">
+                    Para pedir reembolso ao seu plano e declarar no Imposto de Renda.
+                  </p>
+                </div>
               </li>
             </ol>
           </div>
@@ -325,31 +989,17 @@
       </section>
 
       <!-- ===================== Avaliações ===================== -->
-      <section class="section section--muted" id="avaliacoes" aria-labelledby="avaliacoes-title">
+      <section
+        class="section section--muted section--compact"
+        id="avaliacoes"
+        aria-labelledby="avaliacoes-title"
+      >
         <div class="container stack-lg">
           <header class="section-head" data-reveal>
-            <h2 class="section-title" id="avaliacoes-title">O que os pacientes dizem no Google</h2>
-            <div class="carousel-controls">
-              <button
-                class="icon-btn"
-                type="button"
-                aria-controls="reviews-track"
-                aria-label="Avaliação anterior"
-                data-carousel-prev
-              >
-                ←
-              </button>
-              <span class="carousel-controls__count" aria-live="polite" data-carousel-count>1/6</span>
-              <button
-                class="icon-btn"
-                type="button"
-                aria-controls="reviews-track"
-                aria-label="Próxima avaliação"
-                data-carousel-next
-              >
-                →
-              </button>
-            </div>
+            <h2 class="section-title" id="avaliacoes-title">
+              O que os pacientes
+              <span class="title-light">dizem no Google</span>
+            </h2>
           </header>
 
           <!-- Substituir os esqueletos pelas avaliações reais do Google (texto real, nunca imagem; só iniciais). -->
@@ -362,73 +1012,124 @@
             data-reveal-group
           >
             <article class="review">
-              <p class="review__stars">
-                <span aria-hidden="true">★★★★★</span>
-                <span class="visually-hidden">5 de 5 estrelas</span>
-              </p>
-              <div class="skeleton"></div>
-              <div class="skeleton"></div>
-              <p class="review__author">[Iniciais] · Google</p>
+              <span class="review__mark" aria-hidden="true">“</span>
+              <div class="review__body">
+                <p class="review__stars">
+                  <span aria-hidden="true">★★★★★</span>
+                  <span class="visually-hidden">5 de 5 estrelas</span>
+                </p>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <p class="review__author">[Iniciais] · Google</p>
+              </div>
             </article>
             <article class="review">
-              <p class="review__stars">
-                <span aria-hidden="true">★★★★★</span>
-                <span class="visually-hidden">5 de 5 estrelas</span>
-              </p>
-              <div class="skeleton"></div>
-              <div class="skeleton"></div>
-              <p class="review__author">[Iniciais] · Google</p>
+              <span class="review__mark" aria-hidden="true">“</span>
+              <div class="review__body">
+                <p class="review__stars">
+                  <span aria-hidden="true">★★★★★</span>
+                  <span class="visually-hidden">5 de 5 estrelas</span>
+                </p>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <p class="review__author">[Iniciais] · Google</p>
+              </div>
             </article>
             <article class="review">
-              <p class="review__stars">
-                <span aria-hidden="true">★★★★★</span>
-                <span class="visually-hidden">5 de 5 estrelas</span>
-              </p>
-              <div class="skeleton"></div>
-              <div class="skeleton"></div>
-              <p class="review__author">[Iniciais] · Google</p>
+              <span class="review__mark" aria-hidden="true">“</span>
+              <div class="review__body">
+                <p class="review__stars">
+                  <span aria-hidden="true">★★★★★</span>
+                  <span class="visually-hidden">5 de 5 estrelas</span>
+                </p>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <p class="review__author">[Iniciais] · Google</p>
+              </div>
             </article>
             <article class="review">
-              <p class="review__stars">
-                <span aria-hidden="true">★★★★★</span>
-                <span class="visually-hidden">5 de 5 estrelas</span>
-              </p>
-              <div class="skeleton"></div>
-              <div class="skeleton"></div>
-              <p class="review__author">[Iniciais] · Google</p>
+              <span class="review__mark" aria-hidden="true">“</span>
+              <div class="review__body">
+                <p class="review__stars">
+                  <span aria-hidden="true">★★★★★</span>
+                  <span class="visually-hidden">5 de 5 estrelas</span>
+                </p>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <p class="review__author">[Iniciais] · Google</p>
+              </div>
             </article>
             <article class="review">
-              <p class="review__stars">
-                <span aria-hidden="true">★★★★★</span>
-                <span class="visually-hidden">5 de 5 estrelas</span>
-              </p>
-              <div class="skeleton"></div>
-              <div class="skeleton"></div>
-              <p class="review__author">[Iniciais] · Google</p>
+              <span class="review__mark" aria-hidden="true">“</span>
+              <div class="review__body">
+                <p class="review__stars">
+                  <span aria-hidden="true">★★★★★</span>
+                  <span class="visually-hidden">5 de 5 estrelas</span>
+                </p>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <p class="review__author">[Iniciais] · Google</p>
+              </div>
             </article>
             <article class="review">
-              <p class="review__stars">
-                <span aria-hidden="true">★★★★★</span>
-                <span class="visually-hidden">5 de 5 estrelas</span>
-              </p>
-              <div class="skeleton"></div>
-              <div class="skeleton"></div>
-              <p class="review__author">[Iniciais] · Google</p>
+              <span class="review__mark" aria-hidden="true">“</span>
+              <div class="review__body">
+                <p class="review__stars">
+                  <span aria-hidden="true">★★★★★</span>
+                  <span class="visually-hidden">5 de 5 estrelas</span>
+                </p>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <p class="review__author">[Iniciais] · Google</p>
+              </div>
             </article>
           </section>
 
-          <div class="button-row button-row--center" data-reveal>
-            <a class="btn btn--outline" href="#" data-todo="link do perfil no Google">Ver todas no Google</a>
-            <a class="btn btn--outline" href="#" data-todo="link para avaliar no Google">Avaliar no Google</a>
+          <div class="reviews-bar" data-reveal>
+            <div class="carousel-controls">
+              <button
+                class="icon-btn"
+                type="button"
+                aria-controls="reviews-track"
+                aria-label="Avaliação anterior"
+                data-carousel-prev
+              >
+                ←
+              </button>
+              <span class="carousel-progress" aria-hidden="true">
+                <span class="carousel-progress__bar" data-carousel-bar></span>
+              </span>
+              <span class="visually-hidden" aria-live="polite" data-carousel-count>1/6</span>
+              <button
+                class="icon-btn"
+                type="button"
+                aria-controls="reviews-track"
+                aria-label="Próxima avaliação"
+                data-carousel-next
+              >
+                →
+              </button>
+            </div>
+            <div class="button-row">
+              <a class="btn btn--outline btn--sm" href="#" data-todo="link do perfil no Google">
+                Ver todas no Google
+              </a>
+              <a class="btn btn--outline btn--sm" href="#" data-todo="link para avaliar no Google">
+                Avaliar no Google
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ===================== Agendamento ===================== -->
-      <section class="section section--dark" id="contato" aria-labelledby="contato-title">
+      <section class="section section--feature" id="contato" aria-labelledby="contato-title" data-tint>
         <div class="container stack-xl">
           <header class="section-head" data-reveal>
-            <h2 class="section-title section-title--lg" id="contato-title">Vamos agendar sua consulta?</h2>
+            <h2 class="section-title section-title--lg" id="contato-title">
+              Vamos agendar
+              <span class="title-light">sua consulta?</span>
+            </h2>
             <p class="text-lead">
               Responda em menos de 1 minuto. O site monta a mensagem e abre o WhatsApp para você.
             </p>
@@ -633,7 +1334,7 @@
           </form>
 
           <a
-            class="link-on-dark text-center"
+            class="link-on-feature text-center"
             href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta."
             target="_blank"
             rel="noopener"
@@ -644,14 +1345,29 @@
       </section>
 
       <!-- ===================== Consultório ===================== -->
-      <section class="section" id="consultorio" aria-labelledby="consultorio-title">
+      <section class="section section--tint-follow" id="consultorio" aria-labelledby="consultorio-title">
         <div class="container stack-xl">
           <header class="section-head" data-reveal>
-            <h2 class="section-title" id="consultorio-title">Onde fica o consultório</h2>
+            <h2 class="section-title" id="consultorio-title">
+              Onde fica
+              <span class="title-light">o consultório</span>
+            </h2>
           </header>
 
           <div class="location" data-reveal>
-            <div class="placeholder location__map" data-settle>Mapa (Google Maps): Top Commerce</div>
+            <div class="location__map">
+              <iframe
+                class="location__frame"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4364.375400577167!2d-43.45697402393792!3d-22.75432653244123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9967ef9db719c7%3A0x3059f1b04045b8f9!2sEdif%C3%ADcio%20Top%20Commerce!5e1!3m2!1spt-BR!2sbr!4v1794265492917!5m2!1spt-BR!2sbr"
+                width="600"
+                height="450"
+                title="Mapa do Edifício Top Commerce no Google Maps"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                data-settle
+              ></iframe>
+            </div>
             <div class="location__info">
               <address class="location__address">
                 <strong>Top Commerce · [endereço completo, sala, bairro]</strong>
@@ -669,7 +1385,12 @@
                 >
                   Copiar endereço
                 </button>
-                <a class="btn btn--outline btn--sm" href="#" data-todo="link do Google Maps">
+                <a
+                  class="btn btn--outline btn--sm"
+                  href="https://www.google.com/maps?cid=3484081526042638585"
+                  target="_blank"
+                  rel="noopener"
+                >
                   Abrir no Google Maps
                 </a>
                 <a class="btn btn--outline btn--sm" href="#" data-todo="link do Waze">Abrir no Waze</a>
@@ -679,7 +1400,15 @@
 
           <div class="gallery" data-reveal-group>
             <div class="placeholder gallery__item">Foto: fachada / recepção</div>
-            <div class="placeholder gallery__item">Foto: sala de atendimento</div>
+            <img
+              class="gallery__item gallery__photo"
+              src="assets/img/img-dragiulia-5.webp"
+              width="1280"
+              height="854"
+              alt="Dra. Giulia Montano sorrindo à mesa da sala de atendimento"
+              loading="lazy"
+              decoding="async"
+            />
             <div class="placeholder gallery__item">Foto: sala de espera</div>
           </div>
         </div>
@@ -689,7 +1418,10 @@
       <section class="section section--muted section--quiet" id="duvidas" aria-labelledby="duvidas-title">
         <div class="container stack-lg">
           <header class="section-head" data-reveal>
-            <h2 class="section-title" id="duvidas-title">Antes de agendar</h2>
+            <h2 class="section-title" id="duvidas-title">
+              Antes de
+              <span class="title-light">agendar</span>
+            </h2>
           </header>
 
           <div class="faq" data-reveal data-faq>
@@ -747,47 +1479,48 @@
 
       <!-- ===================== Fechamento (pico) ===================== -->
       <section class="closing" id="proposito" aria-labelledby="proposito-title" data-closing>
-        <div class="closing__stage">
-          <div class="container closing__inner">
-            <div class="closing__heart" data-heart>
-              <div class="placeholder closing__portrait">Retrato sereno, luz natural</div>
+        <div class="container closing__grid">
+          <div class="closing__visual" data-scrub>
+            <div class="closing__arch">
+              <img
+                class="closing__portrait"
+                src="assets/img/img-dragiulia-7.webp"
+                width="633"
+                height="955"
+                alt="Dra. Giulia Montano de jaleco branco, sorrindo"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
+          </div>
 
+          <div class="closing__content">
             <h2 class="closing__quote" id="proposito-title" data-quote>
               “Cuidar de um coração começa por ouvir quem ele é.”
             </h2>
 
             <div class="closing__body">
-              <p class="closing__after closing__after--step1">
+              <p data-scrub>
                 Antes de qualquer exame, existe uma história. A rotina, os receios, as perguntas que ficaram
                 sem resposta. Escolhi a medicina para estar perto dessas histórias, e para que cada pessoa
                 saia da consulta entendendo o próprio cuidado.
               </p>
-              <p class="closing__after closing__after--step2">
+              <p data-scrub>
                 Aqui, você não é mais um nome na agenda. É alguém que eu recebo como receberia um amigo: com
                 tempo, atenção e verdade.
               </p>
             </div>
 
-            <div class="closing__signature">
-              <div
-                class="placeholder closing__sign closing__after closing__after--write closing__after--step3"
-              >
-                Assinatura manuscrita
-              </div>
-              <span class="closing__name closing__after closing__after--step4">Dra.&nbsp;Giulia Montano</span>
+            <div class="closing__signature" data-scrub>
+              <div class="placeholder closing__sign">Assinatura manuscrita</div>
+              <span class="closing__name">Dra.&nbsp;Giulia Montano</span>
             </div>
 
-            <span
-              class="closing__rule closing__after closing__after--grow closing__after--step5"
-              aria-hidden="true"
-            ></span>
-            <p class="closing__invite closing__after closing__after--step6">
-              Quando você quiser conversar, estou aqui.
-            </p>
-            <a class="btn closing__after closing__after--pop closing__after--step7" href="#contato">
-              Agendar consulta
-            </a>
+            <div class="closing__cta" data-scrub>
+              <span class="closing__rule" aria-hidden="true"></span>
+              <p class="closing__invite">Quando você quiser conversar, estou aqui.</p>
+              <a class="btn" href="#contato">Agendar consulta</a>
+            </div>
           </div>
         </div>
       </section>
@@ -799,7 +1532,7 @@
         <div class="site-footer__grid">
           <div class="site-footer__brand">
             <a class="brand brand--dark" href="#inicio">
-              <span class="placeholder placeholder--logo placeholder--dark" aria-hidden="true">Logo</span>
+              <span class="placeholder placeholder--logo placeholder--footer" aria-hidden="true">Logo</span>
               <span class="brand__name">Dra.&nbsp;Giulia Montano</span>
             </a>
             <p>
@@ -819,9 +1552,9 @@
           <nav class="site-footer__col" aria-label="Navegação do rodapé">
             <h2 class="site-footer__title">Navegação</h2>
             <a href="#inicio">Início</a>
+            <a href="#atendimentos">Serviços</a>
             <a href="#sobre">Sobre a Dra.&nbsp;Giulia</a>
-            <a href="#atendimentos">Atendimentos</a>
-            <a href="#como-funciona">Como funciona</a>
+            <a href="#como-funciona">Atendimento</a>
             <a href="#avaliacoes">Avaliações</a>
           </nav>
 
@@ -894,6 +1627,10 @@
         <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z" />
       </svg>
       <span class="fab__label">Fale com a Dra.&nbsp;Giulia</span>
+      <svg class="fab__progress" aria-hidden="true" focusable="false">
+        <rect class="fab__progress-track" />
+        <rect class="fab__progress-bar" pathLength="100" />
+      </svg>
     </a>
   </body>
 </html>

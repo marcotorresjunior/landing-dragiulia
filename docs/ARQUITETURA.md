@@ -6,8 +6,8 @@ Página única com um objetivo: levar o visitante a agendar pelo WhatsApp. O tom
 | --- | -------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------- |
 | 1   | Cabeçalho                        | Navegar e agendar de qualquer ponto                              | Agendar pelo WhatsApp                               |
 | 2   | Hero (`#inicio`)                 | Dizer em 5 segundos quem é e como marcar                         | Agendar presencial / Agendar online                 |
-| 3   | Sobre (`#sobre`)                 | Criar confiança e proximidade                                    | —                                                   |
-| 4   | Atendimentos (`#atendimentos`)   | Mostrar os tipos de consulta (nunca doenças: a Dra. não tem RQE) | Cada card abre o WhatsApp com a mensagem do serviço |
+| 3   | Serviços (`#atendimentos`)       | Mostrar os tipos de consulta (nunca doenças: a Dra. não tem RQE) | Cada card abre o WhatsApp com a mensagem do serviço |
+| 4   | Sobre (`#sobre`)                 | Criar confiança e proximidade                                    | —                                                   |
 | 5   | Como funciona (`#como-funciona`) | Tirar o atrito: presencial × online, 4 passos, reembolso         | Agendar presencial / online                         |
 | 6   | Avaliações (`#avaliacoes`)       | Prova social (Google, só iniciais)                               | Ver todas / Avaliar no Google                       |
 | 7   | Agendamento (`#contato`)         | Formulário que monta a mensagem e abre o WhatsApp                | Enviar pelo WhatsApp                                |

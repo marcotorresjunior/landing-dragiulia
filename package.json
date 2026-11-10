@@ -1,8 +1,8 @@
 {
   "name": "dra-giulia-landing",
-  "version": "0.1.1",
+  "version": "0.16.0",
   "private": true,
-  "description": "Landing page da Dra. Giulia Montano: site estático (HTML, CSS e JavaScript em módulos), sem etapa de build.",
+  "description": "Landing page da Dra. Giulia Montano: site estático (HTML, CSS e JavaScript), sem etapa de build.",
   "license": "UNLICENSED",
   "scripts": {
     "dev": "npx --yes serve@14 . -l 3000",

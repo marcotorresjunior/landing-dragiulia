@@ -8,15 +8,16 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 48px;
-  padding: 0 var(--space-6);
-  border: 2px solid var(--color-primary);
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1.5px solid var(--color-primary);
   border-radius: var(--radius-pill);
   background: var(--color-primary);
   color: var(--color-on-primary);
   font: inherit;
-  font-size: var(--text-base);
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -40,7 +41,7 @@
 
 @media (hover: hover) {
   .btn--outline:hover {
-    background: var(--color-surface-strong);
+    background: var(--color-primary-subtle);
     border-color: var(--color-primary);
     color: var(--color-primary);
   }
@@ -67,9 +68,9 @@
 }
 
 .btn--lg {
-  min-height: 56px;
+  min-height: 52px;
   padding-inline: var(--space-8);
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
 }
 
 .button-row {
@@ -104,14 +105,14 @@
 
 .badge {
   padding: 6px 14px;
-  border: 1px solid #bdbdbd;
+  border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-pill);
   font-size: var(--text-md);
 }
 
 .badge--pending {
   border-style: dashed;
-  border-color: #9a9a9a;
+  border-color: var(--color-accent);
   color: var(--color-ink-muted);
 }
 
@@ -124,7 +125,7 @@
   border: 2px dashed var(--color-placeholder-line);
   border-radius: var(--radius-md);
   background: var(--color-placeholder);
-  color: #555555;
+  color: var(--color-placeholder-ink);
   font-size: var(--text-md);
   font-weight: 500;
   text-align: center;
@@ -147,10 +148,10 @@
   font-size: 0.625rem;
 }
 
-.placeholder--dark {
-  border-color: #777777;
-  background: var(--color-dark-line);
-  color: var(--color-ink-on-dark-soft);
+.placeholder--footer {
+  border-color: var(--color-placeholder-footer-line);
+  background: var(--color-placeholder-footer);
+  color: var(--color-ink-on-footer-soft);
 }
 
 .skeleton {
@@ -167,7 +168,8 @@
 /* ---------- Citação ---------- */
 .quote {
   padding: var(--space-5) var(--space-6);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xs);
+  border-end-start-radius: var(--radius-organic-sm);
   background: var(--color-surface);
   font-size: var(--text-xl);
   font-style: italic;
@@ -269,7 +271,7 @@
 .field__label {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: #3a3a3a;
+  color: var(--color-ink);
 }
 
 .field__input {
@@ -290,7 +292,7 @@
 .field__input:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgb(43 43 43 / 0.15);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .field__input[aria-invalid='true'] {
@@ -456,4 +458,75 @@
   font-weight: 600;
   color: var(--color-ink-muted);
   white-space: nowrap;
+}
+
+/* Títulos com contraste de peso (negrito + traço fino) */
+.title-light {
+  font-weight: 300;
+}
+
+.hero__title .title-light {
+  display: block;
+}
+
+/* Indicador do carrossel: linha fina de progresso */
+.carousel-progress {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--color-line);
+}
+
+.carousel-progress__bar {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform-origin: left center;
+  scale: var(--carousel-progress, 0.1667) 1;
+  transition: scale 400ms var(--ease-standard);
+}
+
+/* Links de texto com sublinhado que cresce no hover/foco.
+   --link-rest controla a linha em repouso: visível em links no meio de texto,
+   transparente em listas de navegação (rodapé). Funciona em várias linhas. */
+.link-grow,
+.link-on-feature,
+.site-footer__col a,
+.site-footer__links a {
+  --link-rest: color-mix(in srgb, currentColor 35%, transparent);
+  padding-bottom: 2px;
+  background-image:
+    linear-gradient(currentColor, currentColor), linear-gradient(var(--link-rest), var(--link-rest));
+  background-position:
+    0 100%,
+    0 100%;
+  background-repeat: no-repeat;
+  background-size:
+    0% 1px,
+    100% 1px;
+  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.link-grow--nav,
+.site-footer__col a,
+.site-footer__links a {
+  --link-rest: transparent;
+}
+
+.link-grow:hover,
+.link-grow:focus-visible,
+.link-on-feature:hover,
+.link-on-feature:focus-visible,
+.site-footer__col a:hover,
+.site-footer__col a:focus-visible,
+.site-footer__links a:hover,
+.site-footer__links a:focus-visible {
+  background-size:
+    100% 1px,
+    100% 1px;
 }

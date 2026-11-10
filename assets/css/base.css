@@ -133,16 +133,34 @@ address {
 
 .section {
   padding-block: var(--space-section);
-  scroll-margin-top: var(--header-offset);
+}
+
+.section--compact {
+  padding-block: 4rem;
 }
 
 .section--muted {
   background: var(--color-surface);
 }
 
-.section--dark {
-  background: var(--color-dark);
-  color: var(--color-ink-on-dark);
+.section--feature {
+  background: var(--color-feature-bg);
+  color: var(--color-ink-on-feature);
+}
+
+/* Fundo que muda ao chegar no agendamento (tint.js): com JS, o agendamento e a
+   seção seguinte ficam transparentes e quem muda de cor é o fundo da página. */
+.has-tint [data-tint],
+.has-tint .section--tint-follow {
+  background: transparent;
+}
+
+.has-tint body {
+  transition: background-color 700ms var(--ease-standard);
+}
+
+.is-tinted body {
+  background-color: var(--color-feature-bg);
 }
 
 .stack-lg {
@@ -185,8 +203,8 @@ address {
   color: var(--color-ink-soft);
 }
 
-.section--dark .text-lead {
-  color: var(--color-ink-on-dark-soft);
+.section--feature .text-lead {
+  color: var(--color-ink-on-feature-soft);
 }
 
 .text-note {
@@ -206,14 +224,14 @@ address {
   color: var(--color-ink-soft);
 }
 
-.link-on-dark {
+.link-on-feature {
   align-self: center;
-  color: var(--color-ink-on-dark);
+  color: var(--color-ink-on-feature);
   font-size: 0.9375rem;
 }
 
 @media (hover: hover) {
-  .link-on-dark:hover {
-    color: var(--color-ink-on-dark-soft);
+  .link-on-feature:hover {
+    color: var(--color-ink-on-feature-soft);
   }
 }

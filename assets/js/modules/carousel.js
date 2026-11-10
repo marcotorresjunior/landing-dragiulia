@@ -5,7 +5,7 @@
   const { $ } = window.DraGiulia.dom;
 
   /**
-   * Avaliações: setas anterior/próxima e contador "1/6".
+   * Avaliações: setas anterior/próxima e linha de progresso (o texto "Avaliação 1 de 6" é anunciado a leitores de tela).
    * A faixa também desliza com o dedo, o trackpad e as setas do teclado (foco nela).
    */
   function initCarousel() {
@@ -13,13 +13,15 @@
     const prev = $('[data-carousel-prev]');
     const next = $('[data-carousel-next]');
     const count = $('[data-carousel-count]');
+    const bar = $('[data-carousel-bar]');
     if (!track) return;
 
     const items = Array.from(track.children);
     let index = 0;
 
     const render = () => {
-      if (count) count.textContent = `${index + 1}/${items.length}`;
+      if (count) count.textContent = `Avaliação ${index + 1} de ${items.length}`;
+      if (bar) bar.style.setProperty('--carousel-progress', String((index + 1) / items.length));
     };
 
     const goTo = (target) => {

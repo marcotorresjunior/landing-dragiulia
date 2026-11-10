@@ -4,9 +4,9 @@
 
   const { $$, supportsIntersectionObserver } = window.DraGiulia.dom;
 
-  const STAGGER_MS = 120;
+  const STAGGER_MS = 80;
   const MAX_STAGGER_STEPS = 4;
-  const SETTLE_MS = 2600;
+  const SETTLE_MS = 1400;
 
   /**
    * Entrada dos blocos ao aparecer na tela.
