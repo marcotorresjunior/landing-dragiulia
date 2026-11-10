@@ -1,0 +1,582 @@
+/* ==========================================================================
+   Movimento
+   Assinatura: "ritmo de repouso" (60 bpm). A página começa calma, cada seção
+   se move de um jeito próprio e o pico fica no fechamento.
+
+   Regras:
+   - Só anima transform/translate/scale, opacity, filter e clip-path.
+   - Os estados escondidos só existem com a classe .has-motion no <html>
+     (adicionada pelo JS). Sem JS, tudo aparece normalmente.
+   - prefers-reduced-motion: apenas esmaecimentos, sem deslocamento, desfoque
+     ou pulsação.
+   ========================================================================== */
+
+/* ---------- Valores ligados à rolagem, suavizados ----------
+   Os módulos de rolagem escrevem estes valores a cada quadro. Registrados com
+   @property, eles podem ter transição: entre um "dente" da rodinha do mouse e
+   outro (no Windows a rolagem anda em saltos de ~100px), o desenho desliza em
+   vez de pular. Os valores iniciais são o estado final (sem JS, tudo pronto). */
+@property --p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --w {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --hero-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .closing [data-scrub] {
+    transition: --p 220ms linear;
+  }
+
+  .closing__word {
+    transition: --w 220ms linear;
+  }
+
+  [data-hero] {
+    transition: --hero-progress 160ms linear;
+  }
+}
+
+/* ---------- Pressionar (todos os controles) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:not(:disabled):active,
+  .segmented__option:active,
+  .option-card:active,
+  .chip:active .chip__input:not(:disabled) + .chip__label {
+    scale: 0.96;
+  }
+
+  @media (hover: hover) {
+    .service-card:hover {
+      translate: 0 -4px;
+    }
+
+    .service-card:hover .service-card__arrow {
+      translate: 4px 0;
+    }
+  }
+}
+
+/* ---------- Entrada dos blocos (data-reveal) ----------
+   Partes práticas: curto e discreto (0,45 s, 8px, sem desfoque), como nas
+   referências (On, NovoCare). O ritmo lento e o desfoque ficam só no hero e
+   no fechamento, onde a emoção pede. */
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion [data-reveal] {
+    opacity: 0;
+    translate: 0 8px;
+    transition:
+      opacity var(--duration-reveal) var(--ease-soft),
+      translate var(--duration-reveal) var(--ease-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* Hero: entrada mais lenta e com leve desfoque (primeira impressão) */
+  .has-motion .hero [data-reveal] {
+    translate: 0 10px;
+    filter: blur(3px);
+    transition:
+      opacity var(--duration-reveal-soft) var(--ease-soft),
+      translate var(--duration-reveal-soft) var(--ease-soft),
+      filter var(--duration-reveal-soft) var(--ease-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* Dúvidas: silêncio antes do pico, só esmaecimento */
+  .has-motion .section--quiet [data-reveal] {
+    translate: none;
+    transition: opacity var(--duration-reveal) var(--ease-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-motion [data-reveal] {
+    opacity: 0;
+    transition: opacity 400ms ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+.has-motion [data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+
+/* ---------- Grupos com cascata própria (data-reveal-group) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Atendimentos: cards chegam da lateral, um por vez */
+  .has-motion .service-grid:not(.is-settled) > *,
+  .has-motion .gallery:not(.is-settled) > * {
+    opacity: 0;
+    translate: -12px 0;
+    transition:
+      opacity var(--duration-reveal) var(--ease-soft),
+      translate var(--duration-reveal) var(--ease-soft);
+    transition-delay: calc(var(--n, 0) * 80ms);
+  }
+
+  .has-motion .gallery:not(.is-settled) > * {
+    translate: 0 12px;
+  }
+
+  /* Avaliações: a faixa desliza da direita (lateral = opções) */
+  .has-motion .reviews {
+    opacity: 0;
+    translate: 24px 0;
+    transition:
+      opacity 500ms var(--ease-soft),
+      translate 600ms var(--ease-soft);
+  }
+
+  /* Formulário: card, depois cada pergunta, depois cada opção */
+  .has-motion .booking {
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 500ms var(--ease-soft),
+      translate 550ms var(--ease-soft);
+  }
+
+  .has-motion .booking .booking__item {
+    opacity: 0;
+    translate: 0 6px;
+    transition:
+      opacity 400ms var(--ease-soft),
+      translate 400ms var(--ease-soft);
+    transition-delay: var(--d, 0ms);
+  }
+
+  .has-motion .booking:not(.is-settled) .booking__options > * {
+    opacity: 0;
+    translate: 0 4px;
+    transition:
+      opacity 300ms var(--ease-soft),
+      translate 300ms var(--ease-soft);
+    transition-delay: calc(var(--d, 0ms) + 100ms + var(--n, 0) * 25ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-motion .service-grid:not(.is-settled) > *,
+  .has-motion .gallery:not(.is-settled) > *,
+  .has-motion .reviews,
+  .has-motion .booking,
+  .has-motion .booking .booking__item {
+    opacity: 0;
+    transition: opacity 400ms ease-out;
+  }
+}
+
+.has-motion .is-in.service-grid > *,
+.has-motion .is-in.gallery > *,
+.has-motion .reviews.is-in,
+.has-motion .booking.is-in,
+.has-motion .booking.is-in .booking__item,
+.has-motion .booking.is-in .booking__options > * {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+
+/* Ordem de entrada das perguntas (segue a leitura em duas colunas) */
+.booking__item--d1 {
+  --d: 80ms;
+}
+.booking__item--d2 {
+  --d: 140ms;
+}
+.booking__item--d3 {
+  --d: 200ms;
+}
+.booking__item--d4 {
+  --d: 260ms;
+}
+.booking__item--d5 {
+  --d: 360ms;
+}
+
+/* ---------- Hero: na rolagem, a foto sobe com a página e os textos sobem
+   mais rápido que ela (a direita um pouco mais), com um leve atraso ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__intro {
+    translate: 0 calc(var(--hero-progress, 0) * -90px);
+    transition: translate 260ms ease-out;
+  }
+
+  .hero__aside {
+    translate: 0 calc(var(--hero-progress, 0) * -150px);
+    transition: translate 420ms ease-out;
+  }
+
+  /* Empilhados (até 1100px), velocidades diferentes fariam um bloco encostar no outro */
+  @media (max-width: 1100px) {
+    .hero__intro,
+    .hero__aside {
+      translate: none;
+    }
+  }
+
+  .hero__status-dot {
+    animation: status-pulse calc(var(--beat) * 2) ease-out infinite;
+  }
+
+  /* A marca se desenha uma vez ao abrir a página */
+  .hero__mark path {
+    stroke-dasharray: 100;
+    animation: mark-draw 2200ms var(--ease-soft) 300ms both;
+  }
+
+  .hero__mark path.hero__mark-pulse {
+    animation-delay: 1100ms;
+  }
+}
+
+@keyframes mark-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-status-online) 45%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-status-online) 0%, transparent);
+  }
+}
+
+/* ---------- Faixa corrida: anda sozinha, pausa com o mouse em cima ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .marquee__track {
+    animation: marquee 45s linear infinite;
+  }
+
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* ---------- Sobre: a frase se revela como uma cortina ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion [data-wipe] {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 900ms var(--ease-soft) 250ms;
+  }
+
+  .has-motion .is-in [data-wipe] {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- Como funciona: troca de painel e linha dos passos ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .format-panel.is-entering {
+    animation: panel-in 250ms ease-out both;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    filter: blur(4px);
+  }
+}
+
+/* ---------- Como funciona: conversa que acompanha os passos ----------
+   chat-steps.js marca .is-shown nas mensagens do passo que chegou na linha de
+   leitura e .is-active/.is-done nos passos. Sem JS, tudo aparece pronto. */
+.has-motion .msg {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.has-motion .msg.is-shown {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* Passos: entram no seu lugar da pilha quando chegam (.is-shown) */
+.has-motion .chat-step:not(.is-shown) {
+  opacity: 0;
+}
+
+.has-motion .chat-step:not(.is-done)::after {
+  background: var(--color-line);
+}
+
+.has-motion .chat-step,
+.has-motion .chat-step::after {
+  transition:
+    opacity 300ms ease-out,
+    background-color 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion .chat-step:not(.is-shown) {
+    translate: 0 24px;
+  }
+
+  .has-motion .chat-step {
+    transition:
+      opacity 350ms ease-out,
+      translate 450ms var(--ease-soft);
+  }
+}
+
+/* No celular, passos concluídos ficam só com o título (a pilha cabe embaixo do aparelho) */
+@media (max-width: 899px) {
+  .chat-step__text {
+    max-height: 5em;
+    overflow: hidden;
+    transition:
+      max-height 300ms var(--ease-soft),
+      opacity 200ms ease-out;
+  }
+
+  .has-motion .chat-step.is-done .chat-step__text {
+    max-height: 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion .msg {
+    translate: 0 10px;
+    transition:
+      grid-template-rows 350ms var(--ease-soft),
+      opacity 250ms ease-out,
+      translate 350ms var(--ease-soft);
+  }
+
+  .has-motion .msg.is-shown {
+    translate: 0 0;
+  }
+
+  .has-motion .msg--out .msg__bubble {
+    transform-origin: right bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-motion .msg {
+    transition: opacity 200ms ease-out;
+  }
+}
+
+/* ---------- Consultório: o mapa assenta ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion [data-settle] {
+    scale: 1.05;
+    transition: scale 900ms var(--ease-soft);
+  }
+
+  .has-motion .is-in [data-settle] {
+    scale: 1;
+  }
+}
+
+/* ---------- Dúvidas: sem mola com movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .faq__item,
+  .faq__question::after {
+    transition-duration: 0ms;
+  }
+}
+
+/* ---------- Fechamento: o pico, ligado à rolagem ----------
+   O JS define --p (0 a 1) em cada [data-scrub] conforme ele sobe na tela, e
+   --w (0 a 1) em cada palavra da frase. Rolar para cima desfaz tudo.
+   Sem JS ou com movimento reduzido, tudo fica em 1 (visível). */
+@media (prefers-reduced-motion: no-preference) {
+  .closing [data-scrub] {
+    opacity: var(--p, 1);
+    translate: 0 calc((1 - var(--p, 1)) * 32px);
+  }
+
+  /* Retrato: o arco cresce de leve e a foto sobe de dentro dele */
+  .closing__visual[data-scrub] {
+    translate: none;
+  }
+
+  .closing__visual .closing__arch {
+    scale: calc(0.9 + 0.1 * var(--p, 1));
+  }
+
+  .closing__visual .closing__portrait {
+    translate: -50% calc((1 - var(--p, 1)) * 18%);
+  }
+
+  /* Linha do convite abre conforme o bloco entra */
+  .closing__cta .closing__rule {
+    scale: var(--p, 1) 1;
+  }
+}
+
+/* Frase: acende palavra por palavra com a rolagem (sem batida no texto) */
+.closing__word {
+  opacity: calc(0.18 + 0.82 * var(--w, 1));
+}
+
+@keyframes lubdub-scale {
+  0% {
+    scale: 1;
+  }
+  8% {
+    scale: 1.03;
+  }
+  16% {
+    scale: 1;
+  }
+  24% {
+    scale: 1.018;
+  }
+  34%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes lubdub-ring {
+  0% {
+    opacity: 0.45;
+    scale: 1;
+  }
+  16% {
+    opacity: 0;
+    scale: 1.14;
+  }
+  20% {
+    opacity: 0.3;
+    scale: 1;
+  }
+  40% {
+    opacity: 0;
+    scale: 1.1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* ---------- Botão flutuante: aparece após o hero e bate a 60 bpm ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .fab {
+    translate: 0 12px;
+    transition:
+      opacity 300ms ease-out,
+      translate 300ms ease-out,
+      visibility 0s linear 300ms;
+  }
+
+  .fab.is-visible {
+    translate: 0 0;
+    transition-delay: 0s;
+  }
+
+  .fab.is-visible::after {
+    animation: lubdub-ring var(--beat) ease-out infinite;
+  }
+
+  .fab.is-visible .fab__icon {
+    animation: lubdub-scale var(--beat) ease-out infinite;
+  }
+
+  .fab:hover::after,
+  .fab:focus-visible::after,
+  .fab:hover .fab__icon,
+  .fab:focus-visible .fab__icon {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab {
+    transition:
+      opacity 300ms ease-out,
+      visibility 0s linear 300ms;
+  }
+
+  .fab.is-visible {
+    transition-delay: 0s;
+  }
+}
+
+/* ---------- Gaveta do menu ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open] {
+    animation: drawer-in 300ms var(--ease-soft) both;
+  }
+
+  .drawer[open]::backdrop {
+    animation: fadeIn 300ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer[open] {
+    animation: fadeIn 200ms ease-out both;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    translate: 100% 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Sublinhado que cresce no hover (ref. NovoCare) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .link-grow,
+  .link-on-feature,
+  .site-footer__col a,
+  .site-footer__links a {
+    transition:
+      background-size 300ms var(--ease-standard),
+      color 200ms ease;
+  }
+}
+
+/* ---------- Cabeçalho: sem mola com movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .site-header__bar,
+  .site-header.is-compact .site-header__bar,
+  .brand__text,
+  .is-compact .brand__text,
+  .brand__meta,
+  .is-compact .brand__meta,
+  .site-nav__hover.is-moving {
+    transition-duration: 0ms;
+    transition-delay: 0ms;
+  }
+}
