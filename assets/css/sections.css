@@ -284,92 +284,46 @@
 }
 
 /* ---------- Hero ----------
-   Retrato sem fundo no centro, com uma marca em traço atrás; a base da foto
-   encosta na faixa corrida logo abaixo. Os textos ficam nas colunas laterais e avançam sobre os ombros da
-   foto, sem chegar ao rosto (a coluna do meio tem 42% da largura do retrato). */
+   Celular/tablet (base): foto em cima, textos escuros embaixo.
+   Computador (min 1101px): foto em tela cheia com menos zoom (apoiada embaixo,
+   com a cabeça 30px abaixo do menu, com as bordas se fundindo num fundo da cor
+   da parede), escurecida nas laterais para os textos brancos lerem bem. Título à
+   esquerda, cartão de vidro com as ações à direita, a Dra. no meio. */
 .hero {
-  /* a altura da seção acompanha a foto: a cabeça começa 20px abaixo do menu */
-  --hero-photo-h: clamp(440px, 64vh, 640px);
-  --hero-h: calc(var(--hero-photo-h) + 18px); /* 18px + ~2px de cabelo transparente no PNG = 20px */
-  --hero-photo-w: calc(var(--hero-photo-h) * 786 / 760);
+  position: relative;
   overflow: clip;
   background: var(--color-bg);
+}
+
+.hero__bg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  max-height: 70svh;
+  object-fit: cover;
+  object-position: 51% 0;
 }
 
 .hero__stage {
   position: relative;
   display: grid;
-  /* coluna do meio um pouco mais estreita que a foto: os textos encostam de
-     leve nos ombros da Dra., o que dá mais largura ao título */
-  grid-template-columns: minmax(0, 1fr) calc(var(--hero-photo-w) * 0.42) minmax(0, 1fr);
-  column-gap: var(--space-6);
-  align-items: center; /* textos no meio da altura da seção */
-  height: var(--hero-h);
-}
-
-/* Marca atrás da Dra., centralizada na altura do rosto e dos ombros */
-.hero__mark {
-  position: absolute;
-  top: 2%;
-  left: 50%;
-  width: min(1100px, calc(var(--hero-photo-w) * 2.1));
-  height: auto;
-  translate: -50% 0;
-  fill: none;
-  stroke: var(--color-hero-mark);
-  stroke-width: 12;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  pointer-events: none;
-}
-
-.hero__figure {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.hero__photo {
-  position: absolute;
-  inset-inline: -50vw; /* faixa larga + margin auto: centraliza mesmo se a foto for maior que a coluna */
-  bottom: 0;
-  width: auto;
-  max-width: none;
-  height: var(--hero-photo-h);
-  margin-inline: auto;
-  object-fit: contain;
+  gap: var(--space-6);
+  padding-block: var(--space-8) var(--space-12);
+  text-align: center;
 }
 
 .hero__intro,
 .hero__aside {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
   min-width: 0;
+  max-width: 520px;
+  justify-self: center;
 }
 
-.hero__intro {
-  grid-column: 1;
-  gap: var(--space-5);
-}
-
-/* Texto da direita alinhado à borda: só o título avança sobre a foto; o
-   texto pequeno fica fora do braço da Dra. para ler bem */
-.hero__aside {
-  grid-column: 3;
-  justify-self: end;
-  align-items: flex-end;
-  gap: var(--space-5);
-  max-width: 400px;
-  text-align: right;
-}
-
-.hero__aside .button-row {
-  justify-content: flex-end;
-}
-
-/* Selo de status com o ponto verde pulsando no ritmo de repouso */
 .hero__status {
   display: inline-flex;
   align-items: center;
@@ -387,16 +341,56 @@
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-status-online) 18%, transparent);
 }
 
-/* Título em linhas fixas no computador (uma por <span>) */
 .hero__title {
-  font-size: clamp(2rem, 2.1vw + 0.6rem, 2.875rem);
-  line-height: 1.08;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.05;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .hero__line {
-  display: block;
-  white-space: nowrap;
+  display: inline;
+}
+
+/* Fatos em destaque: número grande, rótulo pequeno em caixa alta */
+.hero__facts {
+  display: flex;
+  margin: 0;
+}
+
+.hero__fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  padding-inline: var(--space-5);
+}
+
+.hero__fact + .hero__fact {
+  border-inline-start: 1px solid var(--color-line-strong);
+}
+
+.hero__fact dt {
+  max-width: 16ch;
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.hero__fact dd {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--color-ink-soft);
+}
+
+.hero__fact strong {
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
 }
 
 .hero__lead {
@@ -405,68 +399,196 @@
   color: var(--color-ink-soft);
 }
 
+.hero__actions {
+  justify-content: center;
+}
+
 .hero__credential {
-  max-width: 36ch; /* não encosta no cabelo da Dra. */
   font-size: var(--text-xs);
   color: var(--color-ink-muted);
 }
 
-/* Até 1100px não há espaço lateral: foto em cima, textos embaixo, centralizados */
-@media (max-width: 1100px) {
-  .hero {
-    /* cabe na largura da tela (a foto é quase quadrada) */
-    --hero-photo-h: min(50vh, 460px, 92vw);
-  }
-
-  .hero__stage {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
-    height: auto;
-    padding-top: calc(var(--hero-photo-h) + var(--space-2));
-    padding-bottom: var(--space-12);
-    text-align: center;
-  }
-
-  .hero__mark {
-    top: 0;
-    width: min(760px, 170vw);
-  }
-
-  .hero__figure {
-    bottom: auto;
-    height: var(--hero-photo-h);
-  }
-
-  .hero__intro,
-  .hero__aside {
-    grid-column: 1;
-    align-items: center;
-  }
-
-  .hero__aside {
-    max-width: 520px;
-    justify-self: center;
-    text-align: center;
-  }
-
-  .hero__title {
-    max-width: 18ch;
-  }
-
-  .hero__line {
-    display: inline;
-    white-space: normal;
-  }
-
-  .hero .button-row {
-    justify-content: center;
+@media (max-width: 760px) {
+  .hero__bg {
+    aspect-ratio: 1 / 1;
   }
 }
 
-@media (max-width: 560px) {
+@media (min-width: 1101px) {
+  /* Fundo na cor da parede da foto (mais escura à esquerda, mais clara à
+     direita), onde as bordas da imagem se fundem */
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, #c1b1a1, #cbbeae 50%, #d3c8ba);
+  }
+
+  .hero__bg {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    /* a cabeça (a 40px do topo, em 941px de foto) fica 30px abaixo do menu */
+    height: calc((100% - 30px) / (1 - 40 / 941));
+    max-height: none;
+    aspect-ratio: auto;
+    translate: -50% 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  }
+
+  /* Escurece as laterais (onde ficam os textos) e deixa o centro limpo */
+  .hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgb(38 28 20 / 0.66) 0%,
+      rgb(38 28 20 / 0.42) 26%,
+      rgb(38 28 20 / 0) 40%,
+      rgb(38 28 20 / 0) 60%,
+      rgb(38 28 20 / 0.42) 74%,
+      rgb(38 28 20 / 0.66) 100%
+    );
+  }
+
+  .hero__stage {
+    /* coluna do meio = largura da Dra. na foto (33,5% da largura da imagem),
+       um pouco mais estreita para os textos encostarem nela sem cobrir */
+    --hero-h: clamp(560px, calc(100svh - var(--header-offset) - 62px), 860px);
+    --hero-doc-w: calc((var(--hero-h) - 30px) / (1 - 40 / 941) * 1672 / 941 * 0.335);
+    grid-template-columns: minmax(0, 1fr) calc(var(--hero-doc-w) - 40px) minmax(0, 1fr);
+    column-gap: var(--space-6);
+    align-items: center;
+    height: var(--hero-h);
+    padding-block: 0;
+    text-align: left;
+    color: #fff;
+  }
+
+  .hero__intro {
+    grid-column: 1;
+    align-items: flex-start;
+    justify-self: stretch;
+    max-width: none;
+    container-type: inline-size;
+  }
+
   .hero__status {
-    font-size: 0.75rem;
+    padding: 6px 14px 6px 10px;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .hero__title {
+    /* cabe na coluna: a linha mais longa ("coração com escuta,") tem ~9,6em */
+    font-size: clamp(2rem, 10cqi, 3.25rem);
+    line-height: 1.04;
+    text-wrap: initial;
+    text-shadow: 0 2px 24px rgb(38 28 20 / 0.25);
+  }
+
+  /* Três linhas fixas, uma por <span> */
+  .hero__line {
+    display: block;
     white-space: nowrap;
+  }
+
+  .hero__line .title-light {
+    display: inline;
+  }
+
+  /* Cartão de vidro com fatos, texto e ações */
+  .hero__aside {
+    grid-column: 3;
+    justify-self: end;
+    align-items: stretch;
+    gap: var(--space-5);
+    width: 400px; /* pode avançar um pouco sobre a coluna do meio */
+    max-width: none;
+    padding: 24px;
+    border: 1px solid rgb(255 255 255 / 0.24);
+    border-radius: 24px;
+    border-start-start-radius: var(--radius-organic-sm);
+    background: rgb(255 255 255 / 0.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+    box-shadow: 0 20px 60px rgb(38 28 20 / 0.18);
+  }
+
+  .hero__facts {
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid rgb(255 255 255 / 0.22);
+  }
+
+  .hero__fact {
+    flex: 1;
+    padding-inline: 0;
+  }
+
+  .hero__fact + .hero__fact {
+    padding-inline-start: var(--space-5);
+    border-inline-start-color: rgb(255 255 255 / 0.22);
+  }
+
+  .hero__fact dt {
+    color: rgb(255 255 255 / 0.72);
+  }
+
+  .hero__fact dd {
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .hero__fact strong {
+    font-size: 2.5rem;
+    color: #fff;
+  }
+
+  .hero__lead {
+    font-size: 1rem;
+    color: rgb(255 255 255 / 0.9);
+  }
+
+  .hero__actions {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 auto;
+    padding-inline: 16px;
+    white-space: nowrap;
+  }
+
+  .hero__actions .btn--outline {
+    border-color: rgb(255 255 255 / 0.75);
+    color: #fff;
+  }
+
+  .hero__credential {
+    color: rgb(255 255 255 / 0.7);
+  }
+}
+
+/* Telas largas: o hero usa mais da largura, para os textos não apertarem a foto */
+@media (min-width: 1700px) {
+  .hero__stage {
+    max-width: 1600px;
+  }
+}
+
+@media (min-width: 1101px) and (hover: hover) {
+  .hero__actions .btn--outline:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
   }
 }
 
@@ -1035,6 +1157,30 @@
   scrollbar-width: none;
 }
 
+/* Durante a passagem contínua o encaixe é desligado (senão ele puxa os cards de volta) */
+.reviews.is-gliding {
+  scroll-snap-type: none;
+}
+
+/* Laterais esmaecendo: os cards somem no fundo da seção nas duas bordas */
+.reviews {
+  --reviews-fade: clamp(40px, 8vw, 120px);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--reviews-fade),
+    #000 calc(100% - var(--reviews-fade)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--reviews-fade),
+    #000 calc(100% - var(--reviews-fade)),
+    transparent
+  );
+}
+
 .reviews::-webkit-scrollbar {
   display: none;
 }
@@ -1088,8 +1234,18 @@
   color: var(--color-accent);
 }
 
+.review__text {
+  margin: 0;
+}
+
+.review__text p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+
 .review__author {
-  font-size: var(--text-md);
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 

@@ -2,6 +2,77 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.21.0] - 2026-11-10
+
+### Alterado
+
+- Título do hero: "Cuidar do seu coração com escuta, base científica e proximidade." (4 linhas no computador). O tamanho da letra se ajusta à coluna, para nunca encostar na foto.
+- Foto do hero posicionada para a cabeça ficar 30px abaixo do menu, em qualquer tamanho de tela. A coluna do meio acompanha a largura da Dra. na foto; em telas largas (1700px+) o hero usa até 1600px.
+- No cartão, o destaque "16+ anos" (que podia ser lido como tempo de experiência) deu lugar à formação: "Einstein · Pós-graduação em Cardiologia". A linha de baixo ficou "Hospital Israelita Albert Einstein · Médica NÃO ESPECIALISTA".
+
+## [0.20.0] - 2026-11-10
+
+### Alterado
+
+- Hero com menos zoom na foto: ela ocupa 92% da altura, apoiada embaixo, e as bordas se fundem num fundo da cor da parede; a cabeça fica a ~60px do menu.
+- Textos brancos sobre as laterais escurecidas da foto; título em 3 linhas ("Cuidar do seu / coração com escuta / e proximidade.").
+- Lado direito virou um cartão de vidro: dois destaques em número grande (30–45 min de consulta, 16+ anos), uma linha com medicina atualizada e recibo, os dois botões lado a lado e a formação. No celular, mesmo conteúdo em cores escuras, centralizado.
+
+## [0.19.0] - 2026-11-10
+
+### Alterado
+
+- Hero volta às três colunas, agora com a nova foto em tela cheia: a Dra. no centro, título à esquerda e ações à direita, sobre a parede da própria foto. A seção ocupa a tela menos o menu e a faixa corrida. No celular, foto em cima (enquadrada na Dra.) e textos centralizados embaixo.
+- Título mais curto, em 4 linhas ("Cuidar do / seu coração / com escuta e / proximidade."); "medicina atualizada" passou para o texto da direita.
+- Rolagem: a foto sobe com a página e os textos sobem mais rápido (a direita um pouco mais).
+
+## [0.18.0] - 2026-11-10
+
+### Alterado
+
+- Hero com a nova foto da Dra. Giulia (blusa clara, mão no queixo, luz de janela): como a foto tem fundo, o layout passou a duas colunas, com textos à esquerda e a foto num quadro de cantos orgânicos à direita. O quadro começa 20px abaixo do menu e encosta na faixa corrida.
+- Título em 3 linhas no computador ("Cuidar do seu coração / com escuta, proximidade / e medicina atualizada."), com texto, botões e formação logo abaixo, tudo na mesma coluna. No celular, foto em cima e título com quebras equilibradas.
+- Na rolagem, a foto aproxima de leve dentro do quadro e os textos sobem um pouco mais rápido.
+
+### Removido
+
+- Marca do coração atrás da Dra. e o recorte sem fundo (`img-dragiulia-6.webp` fica livre).
+
+## [0.17.4] - 2026-11-10
+
+### Corrigido
+
+- Setas das avaliações travavam a esteira (pausa de 4 s e o encaixe puxando os cards). Agora a seta acelera suavemente até o card seguinte e a passagem contínua segue dali, sem parar. Cliques seguidos encadeiam e atravessam o fim do loop sem salto.
+
+## [0.17.3] - 2026-11-10
+
+### Alterado
+
+- Avaliações com as duas laterais esmaecendo no fundo da seção.
+
+## [0.17.2] - 2026-11-10
+
+### Alterado
+
+- Avaliações passando continuamente, como uma esteira, em loop sem emenda (cards duplicados; a cópia fica escondida de leitores de tela). Para com o mouse sobre os cards, com foco na faixa, fora da tela, com a aba escondida e com movimento reduzido. As setas pulam um card e a esteira volta a andar 4 s depois.
+
+## [0.17.1] - 2026-11-10
+
+### Adicionado
+
+- Passagem automática nas avaliações (a cada 6 s, voltando ao início no fim). Pausa com o mouse em cima, com foco na faixa, fora da tela, com a aba escondida e com movimento reduzido.
+
+### Corrigido
+
+- O primeiro clique na seta não andava: a posição dos cards era medida por `offsetLeft`, que mudou de referência com o `contain: paint` da faixa. Agora é medida pela tela.
+
+## [0.17.0] - 2026-11-10
+
+### Adicionado
+
+- Avaliações reais: 10 depoimentos escolhidos entre as 70 avaliações da Dra. Giulia no Google Maps (todas 5 estrelas), só com iniciais. Critérios: falam de escuta, clareza e acolhimento; ficaram de fora as que citam "cardiologista", comparam com outros médicos ou prometem resultado (Resolução CFM 2.336/2023), e as de pessoas com o mesmo sobrenome da Dra. Trechos encurtados levam […].
+- Nota "5,0 em 70 avaliações" no título da seção e o botão "Ver todas no Google" apontando para o perfil no Maps.
+
 ## [0.16.0] - 2026-11-09
 
 ### Adicionado

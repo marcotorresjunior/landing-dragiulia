@@ -142,50 +142,54 @@
     <main id="conteudo">
       <!-- ===================== Hero ===================== -->
       <section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
+        <!-- Foto em tela cheia, com menos zoom: a foto fica no centro e as bordas
+             se fundem num fundo da cor da parede -->
+        <div class="hero__media">
+          <img
+            class="hero__bg"
+            src="assets/img/img-dragiulia-9.webp"
+            width="1672"
+            height="941"
+            alt="Dra. Giulia Montano de blusa clara, com a mão apoiada no queixo, diante de uma parede iluminada pela janela"
+            fetchpriority="high"
+          />
+        </div>
+
         <div class="container hero__stage">
-          <!-- Retrato recortado (PNG sem fundo, exportado em WebP), centralizado e se dissolvendo no fundo -->
-          <!-- Marca decorativa original: coração em traço contínuo com linha de batimento -->
-          <svg class="hero__mark" viewBox="0 0 600 520" aria-hidden="true" focusable="false">
-            <path
-              class="hero__mark-heart"
-              pathLength="100"
-              d="M300 440C210 370 120 300 120 200c0-65 50-110 105-110 37 0 65 22 75 50 10-28 38-50 75-50 55 0 105 45 105 110 0 100-90 170-180 240Z"
-            />
-            <path class="hero__mark-pulse" pathLength="100" d="M0 262h70l22-40 26 84 20-62 12 18h450" />
-          </svg>
-
-          <div class="hero__figure">
-            <img
-              class="hero__photo"
-              src="assets/img/img-dragiulia-6.webp"
-              width="786"
-              height="760"
-              alt="Dra. Giulia Montano sorrindo, de frente, com as mãos juntas"
-              fetchpriority="high"
-              data-reveal
-            />
-          </div>
-
           <div class="hero__intro">
             <p class="hero__status" data-reveal>
               <span class="hero__status-dot" aria-hidden="true"></span>
-              Presencial no Rio de Janeiro · online para todo o Brasil
+              Presencial no RJ · online para todo o Brasil
             </p>
             <h1 class="hero__title" id="hero-title" data-reveal>
-              <span class="hero__line">Cuidar do seu coração</span>
-              <span class="hero__line title-light">com escuta,</span>
-              <span class="hero__line title-light">proximidade</span>
-              <span class="hero__line title-light">e medicina</span>
-              <span class="hero__line title-light">atualizada.</span>
+              <span class="hero__line">Cuidar do seu</span>
+              <span class="hero__line">
+                coração
+                <span class="title-light">com escuta,</span>
+              </span>
+              <span class="hero__line title-light">base científica</span>
+              <span class="hero__line title-light">e proximidade.</span>
             </h1>
           </div>
 
-          <div class="hero__aside">
-            <p class="hero__lead" data-reveal>
-              Consultas de 30 a 45 minutos, a partir dos 16 anos, com recibo para reembolso do plano e Imposto
-              de Renda.
+          <div class="hero__aside" data-reveal>
+            <dl class="hero__facts">
+              <div class="hero__fact">
+                <dt>Consulta</dt>
+                <dd>
+                  <strong>30–45</strong>
+                  min
+                </dd>
+              </div>
+              <div class="hero__fact">
+                <dt>Pós-graduação em Cardiologia</dt>
+                <dd><strong>Einstein</strong></dd>
+              </div>
+            </dl>
+            <p class="hero__lead">
+              Medicina atualizada, sem pressa. Recibo para reembolso do plano e Imposto de Renda.
             </p>
-            <div class="button-row" data-reveal>
+            <div class="button-row hero__actions">
               <a
                 class="btn"
                 href="https://wa.me/5521976162017?text=Ol%C3%A1%2C%20Dra.%20Giulia!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20presencial."
@@ -203,9 +207,7 @@
                 Agendar online
               </a>
             </div>
-            <p class="hero__credential" data-reveal>
-              Pós-graduada em Cardiologia pelo Hospital Israelita Albert Einstein · NÃO ESPECIALISTA
-            </p>
+            <p class="hero__credential">Hospital Israelita Albert Einstein · Médica NÃO ESPECIALISTA</p>
           </div>
         </div>
       </section>
@@ -1000,9 +1002,10 @@
               O que os pacientes
               <span class="title-light">dizem no Google</span>
             </h2>
+            <p class="section-lead">Nota 5,0 em 70 avaliações no Google Maps.</p>
           </header>
 
-          <!-- Substituir os esqueletos pelas avaliações reais do Google (texto real, nunca imagem; só iniciais). -->
+          <!-- Avaliações reais do Google Maps (selecionadas em 10/11/2026): texto real, só iniciais. Trechos cortados marcados com […]. -->
           <section
             class="reviews"
             id="reviews-track"
@@ -1018,9 +1021,14 @@
                   <span aria-hidden="true">★★★★★</span>
                   <span class="visually-hidden">5 de 5 estrelas</span>
                 </p>
-                <div class="skeleton"></div>
-                <div class="skeleton"></div>
-                <p class="review__author">[Iniciais] · Google</p>
+                <blockquote class="review__text">
+                  <p>
+                    Excelente atendimento! A Dra. foi muito atenciosa, educada e profissional durante toda a
+                    consulta. Explicou tudo com muita clareza, tirou todas as minhas dúvidas e demonstrou
+                    muito conhecimento e cuidado. […] Me senti muito bem acolhida.
+                  </p>
+                </blockquote>
+                <p class="review__author">L. M. · Google</p>
               </div>
             </article>
             <article class="review">
@@ -1030,9 +1038,14 @@
                   <span aria-hidden="true">★★★★★</span>
                   <span class="visually-hidden">5 de 5 estrelas</span>
                 </p>
-                <div class="skeleton"></div>
-                <div class="skeleton"></div>
-                <p class="review__author">[Iniciais] · Google</p>
+                <blockquote class="review__text">
+                  <p>
+                    Muito atenciosa, cuidadosa e acolhedora durante toda a consulta. Demonstrou interesse em
+                    ouvir minhas queixas, explicou tudo com muita clareza e tirou todas as minhas dúvidas com
+                    paciência.
+                  </p>
+                </blockquote>
+                <p class="review__author">D. S. · Google</p>
               </div>
             </article>
             <article class="review">
@@ -1042,9 +1055,13 @@
                   <span aria-hidden="true">★★★★★</span>
                   <span class="visually-hidden">5 de 5 estrelas</span>
                 </p>
-                <div class="skeleton"></div>
-                <div class="skeleton"></div>
-                <p class="review__author">[Iniciais] · Google</p>
+                <blockquote class="review__text">
+                  <p>
+                    A Dra. Giulia é muito atenciosa, explica cada detalhe, cada etapa do tratamento, além de
+                    ser muito simpática. Você se sente verdadeiramente acolhido na consulta.
+                  </p>
+                </blockquote>
+                <p class="review__author">E. M. · Google</p>
               </div>
             </article>
             <article class="review">
@@ -1054,9 +1071,13 @@
                   <span aria-hidden="true">★★★★★</span>
                   <span class="visually-hidden">5 de 5 estrelas</span>
                 </p>
-                <div class="skeleton"></div>
-                <div class="skeleton"></div>
-                <p class="review__author">[Iniciais] · Google</p>
+                <blockquote class="review__text">
+                  <p>
+                    Dra Giulia foi extremamente atenciosa e tirou todas as dúvidas durante a consulta,
+                    conseguiu me tranquilizar durante a explicação do meu caso e me trouxe muita confiança.
+                  </p>
+                </blockquote>
+                <p class="review__author">M. F. · Google</p>
               </div>
             </article>
             <article class="review">
@@ -1066,9 +1087,13 @@
                   <span aria-hidden="true">★★★★★</span>
                   <span class="visually-hidden">5 de 5 estrelas</span>
                 </p>
-                <div class="skeleton"></div>
-                <div class="skeleton"></div>
-                <p class="review__author">[Iniciais] · Google</p>
+                <blockquote class="review__text">
+                  <p>
+                    É sempre muito agradável conversar com ela. Demonstra muito conhecimento, profissionalismo
+                    e, acima de tudo, muita humanidade. Uma médica admirável!
+                  </p>
+                </blockquote>
+                <p class="review__author">J. M. · Google</p>
               </div>
             </article>
             <article class="review">
@@ -1078,9 +1103,77 @@
                   <span aria-hidden="true">★★★★★</span>
                   <span class="visually-hidden">5 de 5 estrelas</span>
                 </p>
-                <div class="skeleton"></div>
-                <div class="skeleton"></div>
-                <p class="review__author">[Iniciais] · Google</p>
+                <blockquote class="review__text">
+                  <p>
+                    Dra. Giulia foi super paciente e humana durante o atendimento, tirou todas as minhas
+                    dúvidas durante a consulta. Super recomendo!
+                  </p>
+                </blockquote>
+                <p class="review__author">B. R. · Google</p>
+              </div>
+            </article>
+            <article class="review">
+              <span class="review__mark" aria-hidden="true">“</span>
+              <div class="review__body">
+                <p class="review__stars">
+                  <span aria-hidden="true">★★★★★</span>
+                  <span class="visually-hidden">5 de 5 estrelas</span>
+                </p>
+                <blockquote class="review__text">
+                  <p>
+                    Adorei a consulta, bastante amorosa, solícita, esclareceu todas as minhas dúvidas com a
+                    minha mãe! Super recomendo!
+                  </p>
+                </blockquote>
+                <p class="review__author">F. S. · Google</p>
+              </div>
+            </article>
+            <article class="review">
+              <span class="review__mark" aria-hidden="true">“</span>
+              <div class="review__body">
+                <p class="review__stars">
+                  <span aria-hidden="true">★★★★★</span>
+                  <span class="visually-hidden">5 de 5 estrelas</span>
+                </p>
+                <blockquote class="review__text">
+                  <p>
+                    Profissional maravilhosa e sobretudo, humana. Orienta o paciente com muita leveza,
+                    conhecimento e atenção.
+                  </p>
+                </blockquote>
+                <p class="review__author">J. B. · Google</p>
+              </div>
+            </article>
+            <article class="review">
+              <span class="review__mark" aria-hidden="true">“</span>
+              <div class="review__body">
+                <p class="review__stars">
+                  <span aria-hidden="true">★★★★★</span>
+                  <span class="visually-hidden">5 de 5 estrelas</span>
+                </p>
+                <blockquote class="review__text">
+                  <p>
+                    Médica maravilhosa, muito atenciosa e competente! É o tipo de médica que te dá confiança e
+                    tranquilidade.
+                  </p>
+                </blockquote>
+                <p class="review__author">C. F. · Google</p>
+              </div>
+            </article>
+            <article class="review">
+              <span class="review__mark" aria-hidden="true">“</span>
+              <div class="review__body">
+                <p class="review__stars">
+                  <span aria-hidden="true">★★★★★</span>
+                  <span class="visually-hidden">5 de 5 estrelas</span>
+                </p>
+                <blockquote class="review__text">
+                  <p>
+                    A Dra. Giulia é uma excelente médica. Atenciosa, empática e muito cuidadosa. Super
+                    recomendo!
+                  </p>
+                </blockquote>
+                <p class="review__author">L. B. · Google</p>
               </div>
             </article>
           </section>
@@ -1099,7 +1192,7 @@
               <span class="carousel-progress" aria-hidden="true">
                 <span class="carousel-progress__bar" data-carousel-bar></span>
               </span>
-              <span class="visually-hidden" aria-live="polite" data-carousel-count>1/6</span>
+              <span class="visually-hidden" aria-live="polite" data-carousel-count>Avaliação 1 de 10</span>
               <button
                 class="icon-btn"
                 type="button"
@@ -1111,7 +1204,12 @@
               </button>
             </div>
             <div class="button-row">
-              <a class="btn btn--outline btn--sm" href="#" data-todo="link do perfil no Google">
+              <a
+                class="btn btn--outline btn--sm"
+                href="https://www.google.com/maps?cid=10258406520006257746"
+                target="_blank"
+                rel="noopener"
+              >
                 Ver todas no Google
               </a>
               <a class="btn btn--outline btn--sm" href="#" data-todo="link para avaliar no Google">

@@ -13,6 +13,7 @@ Os arquivos `img-dragiulia-N.jpeg/.png` são os originais, numerados na ordem em
 | `img-dragiulia-5.jpeg` | `img-dragiulia-5.webp`         | Consultório (galeria) | À mesa do consultório, de jaleco                        |
 | `img-dragiulia-6.png`  | `img-dragiulia-6.webp`         | Hero                  | Recorte da cintura para cima (786×760) do PNG sem fundo |
 | `img-dragiulia-7.png`  | `img-dragiulia-7.webp`         | Fechamento            | Recorte de jaleco, dentro do arco                       |
+| `img-dragiulia-9.png`  | `img-dragiulia-9.webp`         | Hero (desde 0.18)     | Foto com fundo (parede e luz de janela), horizontal     |
 | `img-dragiulia-8.png`  | `img-dragiulia-8.webp`         | (livre)               | Recorte com a mão no queixo (era o hero até a 0.12)     |
 
 ## Ainda faltam
