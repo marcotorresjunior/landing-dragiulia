@@ -2,6 +2,23 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.22.0] - 2026-11-17
+
+### Alterado
+
+- Textos revisados seção por seção, na voz da Dra. Giulia (primeira pessoa, "vamos", sem superlativos).
+- Hero: título "Vamos cuidar do seu coração com escuta e base científica." e frase de apoio "Você tem tempo para perguntar e entender cada passo. O que precisar, estou disponível." A frase do recibo saiu do cartão e segue na faixa corrida.
+- Faixa corrida: "Presencial em Nova Iguaçu", "Online, de onde você estiver", "Consultas de 30 a 45 minutos", "Recibo para reembolso do plano e Imposto de Renda", "Pacientes a partir dos 16 anos" e "Tempo para suas dúvidas".
+- Serviços, Sobre, Avaliações, Dúvidas, Fechamento e rodapé com textos novos. Sobre ganhou a graduação (Universidade Iguaçu, UNIG), sem o ano.
+- Como funciona: título "Como é o atendimento, do primeiro contato ao recibo", painéis com endereço, terças pela manhã a cada 15 dias e horário combinado pelo WhatsApp, e passos alinhados com a conversa de exemplo (o quarto passo virou "Recibo da consulta").
+- Agendamento: abertura com "confirmamos o horário com você", aviso do presencial sem "[confirmar]" e "(pode escolher mais de um)".
+- Consultório: endereço completo (Edifício Top Commerce, Av. Governador Roberto Silveira, 470, Centro, Nova Iguaçu, CEP 26210-210), título com a cidade, horários e texto do botão "Copiar endereço".
+- "Rio de Janeiro" trocado por "Nova Iguaçu" onde se fala do endereço do presencial (faixa corrida, formulário, consultório e rodapé). O título da aba e a descrição para o Google ficam para uma próxima versão.
+
+### Adicionado
+
+- Link do botão "Abrir no Waze", por busca pelo endereço da avenida.
+
 ## [0.21.0] - 2026-11-10
 
 ### Alterado
