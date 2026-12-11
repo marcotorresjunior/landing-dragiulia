@@ -60,6 +60,14 @@
   text-decoration: none;
 }
 
+/* Monograma "Gm" da identidade visual (marrom no cabeçalho, creme no rodapé) */
+.brand__logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
 .brand__text {
   display: flex;
   flex-direction: column;
