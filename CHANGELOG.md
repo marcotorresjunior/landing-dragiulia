@@ -2,6 +2,12 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.23.0] - 2026-12-11
+
+### Adicionado
+
+- Monograma "Gm" da identidade visual no lugar do espaço "Logo", no cabeçalho (marrom) e no rodapé (versão creme, para o fundo escuro). Tirado do PDF da identidade, sem o descritor "Cardiologia e Clínica Médica", que não pode ser usado sem RQE (CFM 2.336/2023).
+
 ## [0.22.0] - 2026-11-17
 
 ### Alterado
